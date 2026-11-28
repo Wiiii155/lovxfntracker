@@ -26,7 +26,7 @@
         .event-card{ display:flex; flex-direction:column; height:100%; background:#333; border:1px solid #444; border-radius:12px; overflow:hidden; transition:.3s ease; }
         .event-card:hover{ transform:translateY(-5px); box-shadow:0 10px 20px rgba(0,0,0,.3); border-color:#e94560; }
         .event-body{ flex-grow:1; padding:20px; }
-        .event-title{ font-size:1.1rem; font-weight:700; margin-bottom:10px; color:#fff; }
+        .event-title{ font-size:1.1rem; font-weight:700; margin-bottom:10px; color:#fff; min-height:2.5rem; }
         .event-info-row{ display:flex; align-items:center; font-size:.9rem; color:#aaa; margin-bottom:6px; }
         .event-info-row i{ margin-right:8px; width:20px; text-align:center; color:#e94560; }
         .event-img{ width:100%; height:180px; object-fit:cover; margin-bottom:15px; }
@@ -113,14 +113,13 @@
 /* ==========================================
    1. ПОИСК ИГРОКА (ПРЯМОЙ API)
    ========================================== */
-const searchForm   = document.getElementById('searchForm');
-const playerInput  = document.getElementById('playerName');
-const searchBtn    = document.getElementById('searchButton');
-const errDiv       = document.getElementById('errorMessage');
-const resultsSec   = document.getElementById('results');
-
-searchForm.addEventListener('submit', async e => {
+document.getElementById('searchForm').addEventListener('submit', async e => {
     e.preventDefault();
+    const playerInput = document.getElementById('playerName');
+    const searchBtn   = document.getElementById('searchButton');
+    const errDiv      = document.getElementById('errorMessage');
+    const resultsSec  = document.getElementById('results');
+    
     const name = playerInput.value.trim();
 
     if (!name) {
@@ -209,22 +208,23 @@ const tournaments = [
     }
 ];
 
-const container   = document.getElementById('tournamentsContainer');
-const filterBtns = document.querySelectorAll('.filter-btn');
-
 function badge(status){
     if(status==='soon')   return '<span class="badge-status status-soon">Скоро</span>';
     return '<span class="badge-status status-ended">Завершено</span>';
 }
+
 function formatDate(d){
     return d.toLocaleDateString('ru-RU',{day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'});
 }
+
 function render(filter='all'){
+    const container = document.getElementById('tournamentsContainer');
     container.innerHTML='';
+    
     const data = tournaments.filter(t=>filter==='all' || t.region===filter);
     
     data.forEach(t=>{
-        const timer = `
+        const timerHtml = `
             <div class="timer-box" data-time="${t.start.getTime()}">
                 <span class="timer-label">До начала</span>
                 <span class="timer-value">--:--:--</span>
@@ -246,7 +246,7 @@ function render(filter='all'){
                         <div class="event-info-row"><i class="bi bi-people"></i> ${t.format}</div>
                         <div class="event-info-row"><i class="bi bi-calendar-event"></i> ${formatDate(t.start)}</div>
                         
-                        ${timer}
+                        ${timerHtml}
                         
                         <div class="mt-3">
                             <div class="d-flex action-buttons">
@@ -261,38 +261,45 @@ function render(filter='all'){
                     </div>
                 </article>
             </div>`;
-        container.insertAdjacentHTML('beforeend',html);
+        container.insertAdjacentHTML('beforeend', html);
     });
+    
+    // Сразу после отрисовки запускаем таймеры
+    updateTimers();
 }
 
 function updateTimers(){
     const now = Date.now();
     document.querySelectorAll('.timer-box').forEach(box=>{
-        const target = parseInt(box.dataset.time);
+        const target = parseInt(box.getAttribute('data-time'));
         const diff = target - now;
 
-        if(diff>0){
-            const d = Math.floor(diff/(1000*60*60*24));
-            const h = String(Math.floor(diff/3600000) % 24).padStart(2,'0');
-            const m = String(Math.floor(diff%3600000/60000)).padStart(2,'0');
-            const s = String(Math.floor(diff%60000/1000)).padStart(2,'0');
+        if(diff > 0){
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2,'0');
+            const m = String(Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60))).padStart(2,'0');
+            const s = String(Math.floor((diff % (1000 * 60)) / 1000)).padStart(2,'0');
             box.querySelector('.timer-value').textContent = d > 0 ? `${d}д ${h}:${m}:${s}` : `${h}:${m}:${s}`;
-        }else{
+        } else {
             box.innerHTML = '<div class="text-center text-success small"><i class="bi bi-check-circle"></i> Игра уже началась</div>';
         }
     });
 }
 
-filterBtns.forEach(btn=>{
+// Привязка фильтров
+document.querySelectorAll('.filter-btn').forEach(btn=>{
     btn.addEventListener('click',()=>{
-        filterBtns.forEach(b=>b.classList.remove('active'));
+        document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
         btn.classList.add('active');
         render(btn.dataset.region);
     });
 });
 
-render('all');
-setInterval(updateTimers,1000);
+// Инициализация при загрузке страницы
+window.addEventListener('load', () => {
+    render('all');
+    setInterval(updateTimers, 1000);
+});
 </script>
 </body>
 </html>
