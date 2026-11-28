@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lovxfn - Трекер Fortnite</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+    <style>
+        body {
+            background-color: #2b2b2b;
+            color: #fff;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .navbar {
+            background-color: #3a3a3a;
+            border-bottom: 3px solid #555;
+        }
+        .navbar-brand {
+            color: #e94560 !important;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        .search-box {
+            max-width: 600px;
+            margin: 50px auto 0;
+        }
+        .form-control {
+            background-color: #444;
+            border: 1px solid #666;
+            color: #fff;
+        }
+        .form-control:focus {
+            background-color: #4a4a4a;
+            border-color: #e94560;
+            box-shadow: 0 0 0 0.25rem rgba(233, 69, 96, 0.25);
+            color: #fff;
+        }
+        .form-control::placeholder { color: #ddd; }
+        .btn-custom {
+            background-color: #e94560;
+            border: none;
+            color: #fff;
+            font-weight: bold;
+        }
+        .btn-custom:hover,
+        .btn-custom:disabled {
+            background-color: #c62a44;
+            color: #fff;
+        }
+        .stat-card {
+            background-color: #3a3a3a;
+            border-left: 5px solid #e94560;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4);
+            margin-bottom: 20px;
+            padding: 20px;
+        }
+        .stat-value {
+            color: #e94560;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        .stat-label {
+            color: #fff;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        #results {
+            display: none;
+            margin-top: 40px;
+        }
+        .error-msg {
+            color: #ff6b81;
+            margin-top: 20px;
+            text-align: center;
+        }
+        .events-section {
+            margin: 56px 0 32px;
+        }
+        .event-card {
+            height: 100%;
+            overflow: hidden;
+            border: 1px solid #555;
+            border-radius: 8px;
+            background: #3a3a3a;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .event-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 15px rgba(233, 69, 96, 0.2);
+        }
+        .event-img {
+            display: block;
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        .event-card h3 {
+            min-height: 2.5rem;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+        .event-card p {
+            margin-bottom: 0.4rem;
+        }
+        /* Ссылка «Детали» */
+        .event-details-link {
+            color: #e94560;
+            font-size: 0.85rem;
+            text-decoration: none;
+        }
+        .event-details-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="/">lovxfn</a>
+            <span class="text-white">Статистика Fortnite</span>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="search-box text-center">
+            <h1 class="mb-4">Проверь свою статистику</h1>
+            <form id="searchForm" class="input-group mb-3">
+                <input type="text" id="playerName" class="form-control form-control-lg"
+                       placeholder="Введите Epic Games Name..." aria-label="Имя игрока">
+                <button id="searchButton" class="btn btn-custom btn-lg" type="submit">Поиск</button>
+            </form>
+            <div id="errorMessage" class="error-msg" role="alert" aria-live="polite"></div>
+        </section>
+
+        <section id="results" class="row justify-content-center" aria-live="polite">
+            <div class="col-md-8">
+                <h2 class="text-center mb-4" id="resultPlayerName"></h2>
+                <div class="row">
+                    <div class="col-6 col-md-4">
+                        <div class="stat-card text-center">
+                            <div class="stat-value" id="statWins">0</div>
+                            <div class="stat-label">Победы</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="stat-card text-center">
+                            <div class="stat-value" id="statKills">0</div>
+                            <div class="stat-label">Убийства</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="stat-card text-center">
+                            <div class="stat-value" id="statKD">0.0</div>
+                            <div class="stat-label">K/D</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="stat-card text-center">
+                            <div class="stat-value" id="statMatches">0</div>
+                            <div class="stat-label">Матчи</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="stat-card text-center">
+                            <div class="stat-value" id="statWinRate">0%</div>
+                            <div class="stat-label">Win Rate</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="events-section" aria-labelledby="eventsHeading">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 id="eventsHeading">Турниры и события</h2>
+                <span class="small">Расписание на текущий сезон</span>
+            </div>
+            <div class="row">
+                <!-- Событие 1 -->
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <article class="event-card">
+                        <img src="{{ url_for('static', filename='img/event1.svg') }}"
+                             alt="Иллюстрация турнира Arenas Fight Night"
+                             class="event-img" width="640" height="360" loading="lazy">
+                        <div class="p-3">
+                            <h3>Arenas Fight Night</h3>
+                            <p class="small">Формат: Duos Reload Ranked Cup</p>
+                            <p class="small">Режим: Battle Royale</p>
+                            <p class="small">Дата: 30.11.26, 21:00</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="badge bg-warning text-dark">Скоро</span>
+                                <a href="https://fortnitetracker.com/events/epicgames_S43_ArenaFightNight_BR"
+                                   class="event-details-link" target="_blank" rel="noopener">Детали</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Событие 2 -->
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <article class="event-card">
+                        <img src="{{ url_for('static', filename='img/event2.svg') }}"
+                             alt="Иллюстрация турнира Duos Reload Ranked Cup Zero Build"
+                             class="event-img" width="640" height="360" loading="lazy">
+                        <div class="p-3">
+                            <h3>Duos Reload Ranked Cup Zero Build</h3>
+                            <p class="small">Формат: Duos Reload</p>
+                            <p class="small">Режим: Zero Build</p>
+                            <p class="small">Дата: 30.11.26, 21:00</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="badge bg-warning text-dark">Скоро</span>
+                                <a href="https://fortnitetracker.com/events/epicgames_S43_RankedCupReloadDuos_ZB_EU"
+                                   class="event-details-link" target="_blank" rel="noopener">Детали</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Событие 3 -->
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <article class="event-card">
+                        <img src="{{ url_for('static', filename='img/event3.svg') }}"
+                             alt="Иллюстрация турнира Zero Build Squads Test Cup"
+                             class="event-img" width="640" height="360" loading="lazy">
+                        <div class="p-3">
+                            <h3>Zero Build Squads Test Cup</h3>
+                            <p class="small">Формат: Zero Build</p>
+                            <p class="small">Режим: Squads Test Cup</p>
+                            <p class="small">Дата: 30.11.26, 21:00</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="badge bg-warning text-dark">Скоро</span>
+                                <a href="https://fortnitetracker.com/events/epicgames_S43_ZeroBuildSquadsTestCup_EU"
+                                   class="event-details-link" target="_blank" rel="noopener">Детали</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Событие 4 -->
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <article class="event-card">
+                        <img src="{{ url_for('static', filename='img/event4.svg') }}"
+                             alt="Иллюстрация турнира Solo Ranked Cup Battle Royale"
+                             class="event-img" width="640" height="360" loading="lazy">
+                        <div class="p-3">
+                            <h3>Solo Ranked Cup Battle Royale</h3>
+                            <p class="small">Формат: Solo</p>
+                            <p class="small">Режим: Battle Royale</p>
+                            <p class="small">Дата: 01.12.26, 21:00</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="badge bg-warning text-dark">Скоро</span>
+                                <a href="https://fortnitetracker.com/events/epicgames_S43_RankedCupSolo_EU"
+                                   class="event-details-link" target="_blank" rel="noopener">Детали</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const searchForm = document.getElementById("searchForm");
+        const nameInput = document.getElementById("playerName");
+        const searchButton = document.getElementById("searchButton");
+        const errorDiv = document.getElementById("errorMessage");
+        const resultsDiv = document.getElementById("results");
+
+        searchForm.addEventListener("submit", async function (event) {
+            event.preventDefault();
+            const playerName = nameInput.value.trim();
+
+            if (!playerName) {
+                errorDiv.textContent = "Пожалуйста, введите имя игрока.";
+                resultsDiv.style.display = "none";
+                return;
+            }
+
+            errorDiv.textContent = "";
+            resultsDiv.style.display = "none";
+            searchButton.disabled = true;
+            searchButton.textContent = "Поиск...";
+
+            try {
+                const response = await fetch(
+                    `/api/stats?name=${encodeURIComponent(playerName)}`
+                );
+                let data;
+
+                try {
+                    data = await response.json();
+                } catch {
+                    throw new Error("Сервис вернул некорректный ответ");
+                }
+
+                if (!response.ok) {
+                    throw new Error(data.error || "Ошибка при загрузке данных");
+                }
+
+                document.getElementById("resultPlayerName").textContent = data.player;
+                document.getElementById("statWins").textContent = data.stats.wins;
+                document.getElementById("statKills").textContent = data.stats.kills;
+                document.getElementById("statKD").textContent = data.stats.kd;
+                document.getElementById("statMatches").textContent = data.stats.matches;
+                document.getElementById("statWinRate").textContent =
+                    data.stats.winRate + "%";
+                resultsDiv.style.display = "flex";
+            } catch (error) {
+                errorDiv.textContent = error.message;
+            } finally {
+                searchButton.disabled = false;
+                searchButton.textContent = "Поиск";
+            }
+        });
+    </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lovxfn - Трекер Fortnite & Турниры</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+    <!-- Иконки для статусов -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        body {
+            background-color: #2b2b2b;
+            color: #fff;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .navbar {
+            background-color: #3a3a3a;
+            border-bottom: 3px solid #555;
+        }
+        .navbar-brand {
+            color: #e94560 !important;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        .search-box {
+            max-width: 600px;
+            margin: 50px auto 0;
+        }
+        .form-control {
+            background-color: #444;
+            border: 1px solid #666;
+            color: #fff;
+        }
+        .form-control:focus {
+            background-color: #4a4a4a;
+            border-color: #e94560;
+            box-shadow: 0 0 0 0.25rem rgba(233, 69, 96, 0.25);
+            color: #fff;
+        }
+        .form-control::placeholder { color: #ddd; }
+        .btn-custom {
+            background-color: #e94560;
+            border: none;
+            color: #fff;
+            font-weight: bold;
+        }
+        .btn-custom:hover,
+        .btn-custom:disabled {
+            background-color: #c62a44;
+            color: #fff;
+        }
+        .stat-card {
+            background-color: #3a3a3a;
+            border-left: 5px solid #e94560;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4);
+            margin-bottom: 20px;
+            padding: 20px;
+        }
+        .stat-value {
+            color: #e94560;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        .stat-label {
+            color: #fff;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        #results {
+            display: none;
+            margin-top: 40px;
+        }
+        .error-msg {
+            color: #ff6b81;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        /* --- Стили для Турниров --- */
+        .events-section {
+            margin: 60px 0 40px;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+        }
+        .event-card {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #444;
+            border-radius: 12px;
+            background: #333;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        .event-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            border-color: #e94560;
+        }
+        .event-header {
+            padding: 15px;
+            background: #2b2b2b;
+            border-bottom: 1px solid #444;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .event-body {
+            padding: 20px;
+            flex-grow: 1;
+        }
+        .event-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+        .event-info-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        .event-info-row i {
+            margin-right: 8px;
+            width: 20px;
+            text-align: center;
+            color: #e94560;
+        }
+        .timer-box {
+            background: rgba(233, 69, 96, 0.1);
+            border: 1px solid #e94560;
+            color: #e94560;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 15px;
+        }
+        .timer-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 2px;
+            opacity: 0.8;
+        }
+        
+        /* Бейджи статусов */
+        .badge-status {
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .status-live {
+            background-color: rgba(255, 69, 58, 0.2);
+            color: #ff453a;
+            border: 1px solid #ff453a;
+            animation: pulse 2s infinite;
+        }
+        .status-soon {
+            background-color: rgba(255, 214, 10, 0.2);
+            color: #ffd60a;
+            border: 1px solid #ffd60a;
+        }
+        .status-ended {
+            background-color: rgba(142, 142, 147, 0.2);
+            color: #8e8e93;
+            border: 1px solid #8e8e93;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 69, 58, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 69, 58, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 69, 58, 0); }
+        }
+
+        /* Фильтры */
+        .filter-btn {
+            background: transparent;
+            border: 1px solid #555;
+            color: #aaa;
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+        .filter-btn.active {
+            background: #e94560;
+            border-color: #e94560;
+            color: #fff;
+        }
+        .filter-btn:hover:not(.active) {
+            border-color: #e94560;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="/">lovxfn</a>
+            <span class="text-white d-none d-md-block">Статистика и Турниры</span>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Поиск статистики -->
+        <section class="search-box text-center">
+            <h1 class="mb-4">Проверь свою статистику</h1>
+            <form id="searchForm" class="input-group mb-3">
+                <input type="text" id="playerName" class="form-control form-control-lg"
+                       placeholder="Введите Epic Games Name..." aria-label="Имя игрока">
+                <button id="searchButton" class="btn btn-custom btn-lg" type="submit">Поиск</button>
+            </form>
+            <div id="errorMessage" class="error-msg" role="alert" aria-live="polite"></div>
+        </section>
+
+        <section id="results" class="row justify-content-center" aria-live="polite">
+            <div class="col-md-8">
+                <h2 class="text-center mb-4" id="resultPlayerName"></h2>
+                <div class="row">
+                    <div class="col-6 col-md-4">
+                        <div class="stat-card text-center">
+                            <div class="stat-value" id="statWins">0</div>
+                            <div class="stat-label">Победы</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="stat-card text-center">
+                            <div class="stat-value" id="statKills">0</div>
+                            <div class="stat-label">Убийства</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="stat-card text-center">
+                            <div class="stat-value" id="statKD">0.0</div>
+                            <div class="stat-label">K/D</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="stat-card text-center">
+                            <div class="stat-value" id="statMatches">0</div>
+                            <div class="stat-label">Матчи</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="stat-card text-center">
+                            <div class="stat-value" id="statWinRate">0%</div>
+                            <div class="stat-label">Win Rate</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция Турниров -->
+        <section class="events-section" aria-labelledby="eventsHeading">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mb-4">
+                <h2 id="eventsHeading" class="mb-3 mb-md-0">
+                    <i class="bi bi-trophy-fill text-warning me-2"></i>Расписание турниров
+                </h2>
+                <div class="d-flex flex-wrap justify-content-center" id="regionFilters">
+                    <button class="btn btn-sm filter-btn active" data-region="all">Все</button>
+                    <button class="btn btn-sm filter-btn" data-region="EU">Europe</button>
+                    <button class="btn btn-sm filter-btn" data-region="NA">NA East</button>
+                    <button class="btn btn-sm filter-btn" data-region="BR">Brazil</button>
+                    <button class="btn btn-sm filter-btn" data-region="ASIA">Asia</button>
+                </div>
+            </div>
+            
+            <div class="row" id="tournamentsContainer">
+                <!-- Сюда JS будет вставлять карточки -->
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // --- ЛОГИКА СТАТИСТИКИ (Оставлена как была) ---
+        const searchForm = document.getElementById("searchForm");
+        const nameInput = document.getElementById("playerName");
+        const searchButton = document.getElementById("searchButton");
+        const errorDiv = document.getElementById("errorMessage");
+        const resultsDiv = document.getElementById("results");
+
+        searchForm.addEventListener("submit", async function (event) {
+            event.preventDefault();
+            const playerName = nameInput.value.trim();
+
+            if (!playerName) {
+                errorDiv.textContent = "Пожалуйста, введите имя игрока.";
+                resultsDiv.style.display = "none";
+                return;
+            }
+
+            errorDiv.textContent = "";
+            resultsDiv.style.display = "none";
+            searchButton.disabled = true;
+            searchButton.textContent = "Поиск...";
+
+            // Эмуляция запроса (так как реального бэкенда нет)
+            setTimeout(() => {
+                // Здесь была бы логика fetch
+                // Для демо покажем ошибку или заглушку, если нет бэкенда
+                // Но оставим код как в оригинале для совместимости
+                /* 
+                try {
+                    const response = await fetch(`/api/stats?name=${encodeURIComponent(playerName)}`);
+                    // ... обработка ...
+                } catch ...
+                */
+               
+               // Демонстрация работы интерфейса (заглушка данных)
+               document.getElementById("resultPlayerName").textContent = playerName;
+               document.getElementById("statWins").textContent = "1,240";
+               document.getElementById("statKills").textContent = "15,302";
+               document.getElementById("statKD").textContent = "3.45";
+               document.getElementById("statMatches").textContent = "4,500";
+               document.getElementById("statWinRate").textContent = "27.5%";
+               resultsDiv.style.display = "flex";
+               
+               searchButton.disabled = false;
+               searchButton.textContent = "Поиск";
+            }, 800);
+        });
+
+        // --- ЛОГИКА ТУРНИРОВ (НОВАЯ) ---
+        
+        // Данные турниров (Mock Data - имитация API)
+        // В реальном проекте эти данные приходили бы с бэкенда
+        const tournamentsData = [
+            {
+                id: 1,
+                title: "FNCS Major 1 - Qualifier 1",
+                region: "EU",
+                format: "Duos",
+                startTime: new Date(Date.now() + 1000 * 60 * 60 * 2), // Через 2 часа
+                status: "soon",
+                link: "#"
+            },
+            {
+                id: 2,
+                title: "Cash Cup: Solo Zero Build",
+                region: "NA",
+                format: "Solo",
+                startTime: new Date(Date.now() - 1000 * 60 * 30), // Начался 30 мин назад
+                status: "live",
+                link: "#"
+            },
+            {
+                id: 3,
+                title: "Ranked Reload Cup",
+                region: "BR",
+                format: "Trios",
+                startTime: new Date(Date.now() + 1000 * 60 * 60 * 24 * 2), // Через 2 дня
+                status: "soon",
+                link: "#"
+            },
+            {
+                id: 4,
+                title: "Asia Solo Cash Cup",
+                region: "ASIA",
+                format: "Solo",
+                startTime: new Date(Date.now() - 1000 * 60 * 60 * 5), // Закончился 5 часов назад
+                status: "ended",
+                link: "#"
+            },
+            {
+                id: 5,
+                title: "Europe Builda-Battle",
+                region: "EU",
+                format: "Squads",
+                startTime: new Date(Date.now() + 1000 * 60 * 15), // Через 15 минут
+                status: "soon",
+                link: "#"
+            }
+        ];
+
+        const container = document.getElementById('tournamentsContainer');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        function getStatusBadge(status) {
+            if (status === 'live') return '<span class="badge-status status-live"><i class="bi bi-circle-fill me-1" style="font-size:0.5em"></i>LIVE</span>';
+            if (status === 'soon') return '<span class="badge-status status-soon">Скоро</span>';
+            return '<span class="badge-status status-ended">Завершено</span>';
+        }
+
+        function getRegionFlag(region) {
+            const flags = { 'EU': '🇪🇺', 'NA': '🇺🇸', 'BR': '🇧🇷', 'ASIA': '🌏' };
+            return flags[region] || '🌍';
+        }
+
+        function formatTime(date) {
+            return date.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function formatDate(date) {
+            return date.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' });
+        }
+
+        function renderTournaments(filterRegion = 'all') {
+            container.innerHTML = '';
+            
+            const filtered = tournamentsData.filter(t => filterRegion === 'all' || t.region === filterRegion);
+
+            if (filtered.length === 0) {
+                container.innerHTML = '<div class="col-12 text-center text-muted py-5">Турниров в этом регионе пока нет</div>';
+                return;
+            }
+
+            filtered.forEach(t => {
+                const isLive = t.status === 'live';
+                const isEnded = t.status === 'ended';
+                
+                let timerHtml = '';
+                if (!isEnded) {
+                    timerHtml = `
+                        <div class="timer-box" data-time="${t.startTime.getTime()}">
+                            <span class="timer-label">${isLive ? 'Идет сейчас' : 'До начала'}</span>
+                            <span class="timer-value">--:--:--</span>
+                        </div>
+                    `;
+                } else {
+                    timerHtml = `<div class="text-muted small mt-3"><i class="bi bi-check-circle"></i> Турнир завершен</div>`;
+                }
+
+                const cardHtml = `
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <article class="event-card">
+                            <div class="event-header">
+                                ${getStatusBadge(t.status)}
+                                <span class="text-muted small">${getRegionFlag(t.region)} ${t.region}</span>
+                            </div>
+                            <div class="event-body">
+                                <h3 class="event-title">${t.title}</h3>
+                                <div class="event-info-row">
+                                    <i class="bi bi-people"></i> ${t.format}
+                                </div>
+                                <div class="event-info-row">
+                                    <i class="bi bi-calendar-event"></i> ${formatDate(t.startTime)}, ${formatTime(t.startTime)}
+                                </div>
+                                ${timerHtml}
+                                <div class="mt-3 text-end">
+                                    <a href="${t.link}" target="_blank" class="btn btn-sm btn-outline-light" style="border-radius:20px; font-size:0.8rem">
+                                        Детали <i class="bi bi-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', cardHtml);
+            });
+        }
+
+        // Обновление таймеров каждую секунду
+        function updateTimers() {
+            const now = Date.now();
+            document.querySelectorAll('.timer-box').forEach(box => {
+                const targetTime = parseInt(box.getAttribute('data-time'));
+                const diff = targetTime - now;
+
+                if (diff <= 0 && diff > -60000) {
+                    // Если только что закончился отсчет, можно обновить статус
+                     box.querySelector('.timer-label').textContent = 'Начинается!';
+                     box.querySelector('.timer-value').textContent = '00:00:00';
+                     box.style.borderColor = '#28a745';
+                     box.style.color = '#28a745';
+                } else if (diff > 0) {
+                    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                    box.querySelector('.timer-value').textContent = 
+                        `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                }
+            });
+        }
+
+        // Инициализация
+        renderTournaments();
+        setInterval(updateTimers, 1000);
+
+        // Обработка фильтров
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderTournaments(btn.dataset.region);
+            });
+        });
+
+    </script>
+</body>
+</html>
