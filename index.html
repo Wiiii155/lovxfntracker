@@ -3,61 +3,231 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>lovxfn – Трекер Fortnite & турниры</title>
+    <title>lovxfn – Трекер Fortnite & Турниры</title>
 
+    <!-- Подключаем шрифт и иконки -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
 
     <style>
-        body { background:#2b2b2b; color:#fff; font-family:"Segoe UI", Tahoma, Geneva, Verdana, sans-serif; }
-        
-        /* Синяя панель */
-        .navbar { background:#1e3a8a; border-bottom:3px solid #3b82f6; }
-        .navbar-brand { color:#ffffff !important; font-size:1.8rem; font-weight:bold; }
-        .nav-link { color: #e0e0e0 !important; font-weight: 600; transition: color 0.2s; }
-        .nav-link:hover { color: #ffffff !important; }
+        /* --- ОБЩИЕ НАСТРОЙКИ --- */
+        :root {
+            --primary: #e94560;
+            --primary-hover: #c62a44;
+            --bg-dark: #141416;
+            --bg-card: rgba(35, 35, 40, 0.85);
+            --text-main: #ffffff;
+            --text-muted: #a0a0a5;
+            --blue-neon: #3b82f6;
+        }
 
-        .search-box { max-width:600px; margin:50px auto 60px; }
-        .form-control { background:#444; border:1px solid #666; color:#fff; }
-        .form-control:focus { background:#4a4a4a; border-color:#e94560; box-shadow:0 0 0 .25rem rgba(233,69,96,.25)!important; color:#fff; }
-        .btn-custom { background:#e94560; border:none; color:#fff; font-weight:bold; }
-        .btn-custom:hover, .btn-custom:disabled{ background:#c62a44; }
-        
-        .stat-card{ background:#3a3a3a; border-left:5px solid #e94560; border-radius:10px; box-shadow:0 4px 6px rgba(0,0,0,.4); padding:20px; margin-bottom:20px; }
-        .stat-value{ color:#e94560; font-size:2rem; font-weight:bold; }
-        .stat-label{ font-size:.8rem; text-transform:uppercase; letter-spacing:1px; }
-        .error-msg{ color:#ff6b81; margin-top:20px; text-align:center; }
+        body {
+            background-color: var(--bg-dark);
+            /* Легкий фоновый градиент для глубины */
+            background-image: radial-gradient(circle at top right, rgba(233, 69, 96, 0.05), transparent 40%),
+                              radial-gradient(circle at bottom left, rgba(59, 130, 246, 0.05), transparent 40%);
+            color: var(--text-main);
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+        }
 
-        .events-section{ margin:60px 0 40px; padding-top:20px; border-top:1px solid #444; }
-        .event-card{ display:flex; flex-direction:column; height:100%; background:#333; border:1px solid #444; border-radius:12px; overflow:hidden; transition:.3s ease; }
-        .event-card:hover{ transform:translateY(-5px); box-shadow:0 10px 20px rgba(0,0,0,.3); border-color:#e94560; }
-        .event-body{ flex-grow:1; padding:20px; }
-        .event-title{ font-size:1.1rem; font-weight:700; margin-bottom:10px; color:#fff; min-height:2.5rem; }
-        .event-info-row{ display:flex; align-items:center; font-size:.9rem; color:#aaa; margin-bottom:6px; }
-        .event-info-row i{ margin-right:8px; width:20px; text-align:center; color:#e94560; }
-        .event-img{ width:100%; height:180px; object-fit:cover; margin-bottom:15px; }
-        .timer-box{ background:rgba(233,69,96,.1); border:1px solid #e94560; color:#e94560; padding:8px 12px; border-radius:6px; font-family:monospace; font-size:1.1rem; font-weight:bold; text-align:center; margin-top:15px; }
-        .timer-label{ font-size:.7rem; text-transform:uppercase; opacity:.8; display:block; margin-bottom:2px; }
-        .badge-status{ padding:6px 10px; border-radius:6px; font-size:.75rem; font-weight:700; text-transform:uppercase; }
-        .status-soon{ background:rgba(255,214,10,.2); color:#ffd60a; border:1px solid #ffd60a; }
-        .filter-btn{ background:transparent; border:1px solid #555; color:#aaa; margin:0 5px 5px 0; transition:.2s; }
-        .filter-btn.active{ background:#e94560; border-color:#e94560; color:#fff; }
-        .filter-btn:hover:not(.active){ border-color:#e94560; color:#fff; }
-        .action-buttons { gap: 10px; margin-top: 15px; }
+        /* --- ШАПКА (NAVBAR) --- */
+        .navbar {
+            background: linear-gradient(90deg, #1e3a8a 0%, #0f172a 100%) !important;
+            border-bottom: 2px solid var(--blue-neon);
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3);
+            padding: 15px 0;
+        }
+        .navbar-brand {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #fff !important;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            /* Анимация пульсации */
+            animation: glow 2.5s infinite alternate;
+        }
+        .nav-link {
+            color: #e2e8f0 !important;
+            font-weight: 600;
+            transition: 0.3s;
+            position: relative;
+        }
+        .nav-link:hover {
+            color: #fff !important;
+            text-shadow: 0 0 10px var(--blue-neon);
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--blue-neon);
+            transition: width 0.3s;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* --- ПОИСК --- */
+        .search-box { max-width: 700px; margin: 60px auto; }
+        .form-control {
+            background: rgba(20, 20, 25, 0.8);
+            border: 2px solid #333;
+            color: #fff;
+            border-radius: 12px 0 0 12px;
+            padding: 15px 25px;
+            font-size: 1.1rem;
+            transition: 0.3s;
+        }
+        .form-control:focus {
+            background: rgba(20, 20, 25, 0.95);
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(233, 69, 96, 0.3);
+            color: #fff;
+        }
+        .form-control::placeholder { color: var(--text-muted); }
+        .btn-custom {
+            background: var(--primary);
+            border: none;
+            color: white;
+            font-weight: 700;
+            border-radius: 0 12px 12px 0;
+            padding: 0 35px;
+            font-size: 1.1rem;
+            transition: 0.3s;
+        }
+        .btn-custom:hover, .btn-custom:disabled {
+            background: var(--primary-hover);
+            box-shadow: 0 0 20px rgba(233, 69, 96, 0.5);
+            color: white;
+        }
+
+        /* --- КАРТОЧКИ СТАТИСТИКИ --- */
+        #results {
+            background: rgba(30, 30, 35, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 40px 20px;
+            margin-bottom: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .stat-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 25px 15px;
+            transition: 0.3s;
+            text-align: center;
+        }
+        .stat-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+        .stat-value { color: var(--primary); font-size: 2.5rem; font-weight: 800; line-height: 1; }
+        .stat-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); margin-top: 10px; font-weight: 600; }
+
+        /* --- СЕКЦИИ И КАРТОЧКИ СОБЫТИЙ --- */
+        .events-section { margin: 80px 0; }
+        .events-section h2 {
+            font-weight: 800;
+            font-size: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--primary);
+            padding-left: 15px;
+        }
+        
+        .event-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s, border-color 0.3s;
+        }
+        .event-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.6), 0 0 20px rgba(233, 69, 96, 0.2);
+            border-color: rgba(233, 69, 96, 0.5);
+        }
+        
+        .event-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        .event-card:hover .event-img {
+            transform: scale(1.1);
+        }
+        
+        .event-body { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; }
+        .event-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; line-height: 1.4; }
+        .event-info-row { display: flex; align-items: center; font-size: 0.9rem; color: #ccc; margin-bottom: 8px; font-weight: 500;}
+        .event-info-row i { color: var(--primary); margin-right: 10px; font-size: 1.1rem; }
+
+        /* Таймер */
+        .timer-box {
+            background: rgba(233, 69, 96, 0.1);
+            border: 1px solid rgba(233, 69, 96, 0.3);
+            border-radius: 10px;
+            padding: 12px;
+            margin-top: auto; /* Прижимает таймер к низу */
+            margin-bottom: 15px;
+            text-align: center;
+            box-shadow: inset 0 0 10px rgba(233, 69, 96, 0.1);
+        }
+        .timer-label { font-size: 0.7rem; text-transform: uppercase; color: var(--primary); font-weight: 700; letter-spacing: 1px; }
+        .timer-value { font-family: monospace; font-size: 1.3rem; font-weight: bold; color: #fff; text-shadow: 0 0 10px rgba(233,69,96,0.5); }
+
+        /* Бейджи */
+        .badge-status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .status-soon { background: rgba(255, 214, 10, 0.15); color: #ffd60a; border: 1px solid rgba(255, 214, 10, 0.3); }
+
+        /* Кнопки действий */
+        .action-buttons { display: flex; gap: 10px; margin-top: 15px; }
+        .btn-action {
+            flex-grow: 1;
+            border-radius: 10px;
+            font-weight: 600;
+            padding: 8px 0;
+            transition: 0.3s;
+            text-decoration: none;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        .btn-action-primary { background: var(--primary); color: #fff; border: 1px solid var(--primary); }
+        .btn-action-primary:hover { background: var(--primary-hover); color: #fff; box-shadow: 0 0 15px rgba(233,69,96,0.4); }
+        .btn-action-outline { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+        .btn-action-outline:hover { background: rgba(255,255,255,0.1); border-color: #fff; color: #fff; }
 
         /* Анимация логотипа */
         @keyframes glow {
-            0% { text-shadow: 0 0 5px #e94560, 0 0 10px #e94560; }
-            50% { text-shadow: 0 0 20px #e94560, 0 0 30px #e94560; }
-            100% { text-shadow: 0 0 5px #e94560, 0 0 10px #e94560; }
+            0% { text-shadow: 0 0 10px rgba(59, 130, 246, 0.5), 0 0 20px rgba(59, 130, 246, 0.3); }
+            100% { text-shadow: 0 0 20px rgba(59, 130, 246, 0.8), 0 0 40px rgba(59, 130, 246, 0.6), 0 0 50px rgba(59, 130, 246, 0.4); }
         }
-        .navbar-brand { animation: glow 2s infinite alternate; }
 
-        /* Плавная прокрутка */
+        /* Плавный скролл */
         html { scroll-behavior: smooth; }
-        
-        /* Отступ для скролла, чтобы панель не перекрывала заголовок */
-        #scrimsSection { scroll-margin-top: 80px; }
+        #scrimsSection { scroll-margin-top: 100px; }
     </style>
 </head>
 <body>
@@ -65,15 +235,14 @@
 <nav class="navbar navbar-expand-lg sticky-top">
     <div class="container">
         <a class="navbar-brand" href="#">lovxfn</a>
-        
-        <!-- Кнопка для мобильных -->
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
             <span class="navbar-toggler-icon"></span>
         </button>
-        
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav ms-auto">
-                <!-- Вкладка Scrims, которая скроллит вниз -->
+                <li class="nav-item">
+                    <a class="nav-link" href="#tournamentsSection">Турниры</a>
+                </li>
                 <li class="nav-item">
                     <a class="nav-link" href="#scrimsSection">Scrims</a>
                 </li>
@@ -85,46 +254,46 @@
 <main class="container">
     <!-- Поиск -->
     <section class="search-box text-center">
-        <h1 class="mb-4">Проверь свою статистику</h1>
-        <form id="searchForm" class="input-group mb-3">
-            <input type="text" id="playerName" class="form-control form-control-lg" placeholder="Введите Epic Games Name..." aria-label="Имя игрока">
-            <button id="searchButton" class="btn btn-custom btn-lg" type="submit">Поиск</button>
+        <h1 class="mb-4" style="font-weight: 800; letter-spacing: 1px;">Проверь свою статистику</h1>
+        <form id="searchForm" class="input-group mb-3 shadow-lg">
+            <input type="text" id="playerName" class="form-control" placeholder="Введите Epic Games Name..." aria-label="Имя игрока">
+            <button id="searchButton" class="btn btn-custom" type="submit">Поиск</button>
         </form>
-        <div id="errorMessage" class="error-msg" role="alert" aria-live="polite"></div>
+        <div id="errorMessage" class="text-center mt-3" style="color: var(--primary); font-weight: 600;" role="alert"></div>
     </section>
 
     <!-- Результаты -->
     <section id="results" class="row justify-content-center" aria-live="polite" style="display:none;">
-        <div class="col-md-8">
-            <h2 id="resultPlayerName" class="text-center mb-4"></h2>
-            <div class="row">
+        <div class="col-md-10">
+            <h2 id="resultPlayerName" class="text-center mb-5" style="font-weight: 800; color: var(--blue-neon);"></h2>
+            <div class="row g-4">
                 <div class="col-6 col-md-4">
-                    <div class="stat-card text-center">
+                    <div class="stat-card">
                         <div class="stat-value" id="statWins">0</div>
                         <div class="stat-label">Победы</div>
                     </div>
                 </div>
                 <div class="col-6 col-md-4">
-                    <div class="stat-card text-center">
+                    <div class="stat-card">
                         <div class="stat-value" id="statKills">0</div>
                         <div class="stat-label">Убийства</div>
                     </div>
                 </div>
                 <div class="col-6 col-md-4">
-                    <div class="stat-card text-center">
+                    <div class="stat-card">
                         <div class="stat-value" id="statKD">0.0</div>
                         <div class="stat-label">K/D</div>
                     </div>
                 </div>
                 <div class="col-6 col-md-4">
-                    <div class="stat-card text-center">
+                    <div class="stat-card">
                         <div class="stat-value" id="statMatches">0</div>
                         <div class="stat-label">Матчи</div>
                     </div>
                 </div>
-                <div class="col-12 mt-2">
-                    <div class="stat-card text-center">
-                        <div class="stat-value" style="font-size:2.5rem;" id="statWinRate">0%</div>
+                <div class="col-12 col-md-4">
+                    <div class="stat-card" style="border-color: var(--blue-neon);">
+                        <div class="stat-value" style="color: var(--blue-neon);" id="statWinRate">0%</div>
                         <div class="stat-label">Win Rate</div>
                     </div>
                 </div>
@@ -133,71 +302,62 @@
     </section>
 
     <!-- Турниры -->
-    <section class="events-section" aria-labelledby="eventsHeading">
-        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mb-4">
-            <h2 id="eventsHeading"><i class="bi bi-trophy-fill text-warning me-2"></i>Расписание турниров</h2>
-        </div>
-        <div class="row" id="tournamentsContainer"></div>
+    <section class="events-section" id="tournamentsSection">
+        <h2><i class="bi bi-trophy-fill text-warning me-2"></i>Расписание турниров</h2>
+        <div class="row g-4" id="tournamentsContainer"></div>
     </section>
 
-    <!-- СКРИМЫ (Новый блок) -->
-    <section class="events-section" id="scrimsSection" aria-labelledby="scrimsHeading">
-        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mb-4">
-            <h2 id="scrimsHeading"><i class="bi bi-crosshair text-danger me-2"></i>Scrims (Практика)</h2>
-        </div>
-        <div class="row" id="scrimsContainer">
-            
+    <!-- СКРИМЫ -->
+    <section class="events-section" id="scrimsSection">
+        <h2><i class="bi bi-crosshair text-danger me-2"></i>Scrims (Практика)</h2>
+        <div class="row g-4">
             <!-- Скрим 1: Noble Practice -->
-            <div class="col-md-6 col-lg-4 mb-4">
+            <div class="col-md-6 col-lg-4">
                 <article class="event-card">
-                    <img src="scrim1.pjg" alt="Noble Practice" class="event-img" loading="lazy">
+                    <div style="overflow: hidden;">
+                        <img src="scrim1.png" alt="Noble Practice" class="event-img">
+                    </div>
                     <div class="event-body">
                         <h3 class="event-title">Noble Practice</h3>
-                        <p class="small mb-2 text-secondary">Тренировочные лобби для про-игроков</p>
-                        <hr class="border-secondary opacity-25 my-3">
+                        <p class="text-muted mb-3" style="font-size: 0.9rem;">Тренировочные лобби для про-игроков</p>
+                        <div class="event-info-row"><i class="bi bi-people-fill"></i> Trios / Squads</div>
+                        <div class="event-info-row"><i class="bi bi-clock-fill"></i> Каждый день с 19:00 МСК</div>
                         
-                        <div class="event-info-row"><i class="bi bi-people"></i> Trios / Squads</div>
-                        <div class="event-info-row"><i class="bi bi-clock"></i> Каждый день с 19:00 МСК</div>
-                        
-                        <div class="mt-3">
-                            <div class="d-flex action-buttons">
-                                <a href="https://noble.gg" target="_blank" class="btn btn-sm btn-outline-light w-100" style="border-radius:8px;">
-                                    Перейти к Noble <i class="bi bi-arrow-right ms-1"></i>
-                                </a>
-                            </div>
+                        <div class="action-buttons mt-auto">
+                            <a href="https://noble.gg" target="_blank" class="btn-action btn-action-outline">
+                                Перейти к Noble <i class="bi bi-arrow-right ms-1"></i>
+                            </a>
                         </div>
                     </div>
                 </article>
             </div>
 
             <!-- Скрим 2: Poyo Divisions -->
-            <div class="col-md-6 col-lg-4 mb-4">
+            <div class="col-md-6 col-lg-4">
                 <article class="event-card">
-                    <img src="scrim2.png" alt="Poyo Divisions" class="event-img" loading="lazy">
+                    <div style="overflow: hidden;">
+                        <!-- Убедитесь, что файл называется scrim2.jpg -->
+                        <img src="scrim2.jpg" alt="Poyo Divisions" class="event-img">
+                    </div>
                     <div class="event-body">
                         <h3 class="event-title">Poyo Divisions</h3>
-                        <p class="small mb-2 text-secondary">Турнирные дивизионы PoyoCup</p>
-                        <hr class="border-secondary opacity-25 my-3">
+                        <p class="text-muted mb-3" style="font-size: 0.9rem;">Турнирные дивизионы PoyoCup</p>
+                        <div class="event-info-row"><i class="bi bi-shield-check"></i> 5 дивизионов (Open до Prestige)</div>
+                        <div class="event-info-row"><i class="bi bi-gem"></i> Призовые и квалификации</div>
                         
-                        <div class="event-info-row"><i class="bi bi-shield-check"></i> 5 дивизионов (от Open до Prestige)</div>
-                        <div class="event-info-row"><i class="bi bi-trophy"></i> Призовые и квалификации</div>
-                        
-                        <div class="mt-3">
-                            <div class="d-flex action-buttons">
-                                <a href="https://poyocup.com" target="_blank" class="btn btn-sm btn-outline-light w-100" style="border-radius:8px;">
-                                    Перейти к Poyo <i class="bi bi-arrow-right ms-1"></i>
-                                </a>
-                            </div>
+                        <div class="action-buttons mt-auto">
+                            <a href="https://poyocup.com" target="_blank" class="btn-action btn-action-outline">
+                                Перейти к Poyo <i class="bi bi-arrow-right ms-1"></i>
+                            </a>
                         </div>
                     </div>
                 </article>
             </div>
-
         </div>
     </section>
 </main>
 
-<!-- Подключаем Bootstrap JS (для меню на телефонах) -->
+<!-- Подключаем Bootstrap JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
 <script>
@@ -299,55 +459,47 @@ const tournaments = [
     }
 ];
 
-function badge(status){
-    if(status==='soon')   return '<span class="badge-status status-soon">Скоро</span>';
-    return '<span class="badge-status status-ended">Завершено</span>';
-}
-
 function formatDate(d){
     return d.toLocaleDateString('ru-RU',{day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'});
 }
 
-function render(filter='all'){
+function render(){
     const container = document.getElementById('tournamentsContainer');
     container.innerHTML='';
     
-    const data = tournaments.filter(t=>filter==='all' || t.region===filter);
-    
-    data.forEach(t=>{
+    tournaments.forEach(t=>{
         const timerHtml = `
             <div class="timer-box" data-time="${t.start.getTime()}">
-                <span class="timer-label">До начала</span>
-                <span class="timer-value">--:--:--</span>
+                <div class="timer-label">До начала</div>
+                <div class="timer-value">--:--:--</div>
             </div>`;
 
         const html = `
-            <div class="col-md-6 col-lg-3 mb-4">
+            <div class="col-md-6 col-lg-3">
                 <article class="event-card">
-                    <img src="${t.image}" alt="${t.title}" class="event-img" loading="lazy" onerror="this.src='https://placehold.co/600x400/333/fff?text=No+Image'">
-                    <div class="p-3 pt-2 pb-0">
-                        ${badge(t.status)}
-                        <span class="text-muted small ms-2">🇪🇺 ${t.region}</span>
+                    <div style="overflow: hidden;">
+                        <img src="${t.image}" alt="${t.title}" class="event-img" loading="lazy" onerror="this.src='https://placehold.co/600x400/222/fff?text=No+Image'">
+                    </div>
+                    <div class="p-3 pb-0 d-flex justify-content-between align-items-center">
+                        <span class="badge-status status-soon">Скоро</span>
+                        <span class="text-muted small"><i class="bi bi-globe-europe-africa me-1"></i> ${t.region}</span>
                     </div>
                     <div class="event-body">
                         <h3 class="event-title">${t.title}</h3>
-                        <p class="small mb-2 text-secondary">${t.description}</p>
-                        <hr class="border-secondary opacity-25 my-3">
+                        <p class="text-muted mb-3" style="font-size: 0.85rem;">${t.description}</p>
                         
-                        <div class="event-info-row"><i class="bi bi-people"></i> ${t.format}</div>
+                        <div class="event-info-row"><i class="bi bi-people-fill"></i> ${t.format}</div>
                         <div class="event-info-row"><i class="bi bi-calendar-event"></i> ${formatDate(t.start)}</div>
                         
                         ${timerHtml}
                         
-                        <div class="mt-3">
-                            <div class="d-flex action-buttons">
-                                <a href="${t.link}" target="_blank" class="btn btn-sm btn-outline-success flex-grow-1" style="border-radius:8px;">
-                                    <i class="bi bi-table me-1"></i> Таблица
-                                </a>
-                                <a href="${t.link}" target="_blank" class="btn btn-sm btn-outline-light flex-grow-1" style="border-radius:8px;">
-                                    Детали <i class="bi bi-arrow-right ms-1"></i>
-                                </a>
-                            </div>
+                        <div class="action-buttons">
+                            <a href="${t.link}" target="_blank" class="btn-action btn-action-outline">
+                                <i class="bi bi-table me-1"></i> Таблица
+                            </a>
+                            <a href="${t.link}" target="_blank" class="btn-action btn-action-primary">
+                                Детали <i class="bi bi-arrow-right ms-1"></i>
+                            </a>
                         </div>
                     </div>
                 </article>
@@ -371,13 +523,13 @@ function updateTimers(){
             const s = String(Math.floor((diff % (1000 * 60)) / 1000)).padStart(2,'0');
             box.querySelector('.timer-value').textContent = d > 0 ? `${d}д ${h}:${m}:${s}` : `${h}:${m}:${s}`;
         } else {
-            box.innerHTML = '<div class="text-center text-success small"><i class="bi bi-check-circle"></i> Игра уже началась</div>';
+            box.innerHTML = '<div class="text-success small fw-bold"><i class="bi bi-check-circle"></i> Началось</div>';
         }
     });
 }
 
 window.addEventListener('load', () => {
-    render('all');
+    render();
     setInterval(updateTimers, 1000);
 });
 </script>
