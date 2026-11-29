@@ -255,17 +255,36 @@
             border: 1px dashed rgba(255,255,255,.2); border-radius: 14px;
         }
 
+        /* --- КАРТА --- */
+        .map-container {
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid rgba(59, 130, 246, 0.3);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            position: relative;
+            background: #000;
+        }
+        .map-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        .map-container:hover img {
+            transform: scale(1.02);
+        }
+
+        /* --- ТУЛЗЫ --- */
+        .tool-card { background: rgba(30,30,35,0.6); border-radius: 16px; border: 1px solid rgba(255,255,255,0.05); padding: 20px; height: 100%; }
+        .tool-input { background: rgba(0,0,0,0.3); border: 1px solid #555; color: #fff; border-radius: 8px; padding: 10px; width: 100%; }
+        .tool-result { font-size: 2rem; font-weight: bold; color: var(--blue-neon); text-align: center; margin-top: 15px; }
+
         @keyframes glow {
             0% { text-shadow: 0 0 10px rgba(233, 69, 96, 0.3); }
             100% { text-shadow: 0 0 20px rgba(233, 69, 96, 0.6), 0 0 30px rgba(233, 69, 96, 0.4); }
         }
 
         html { scroll-behavior: smooth; }
-        
-        /* Стили для калькулятора и рулетки */
-        .tool-card { background: rgba(30,30,35,0.6); border-radius: 16px; border: 1px solid rgba(255,255,255,0.05); padding: 20px; height: 100%; }
-        .tool-input { background: rgba(0,0,0,0.3); border: 1px solid #555; color: #fff; border-radius: 8px; padding: 10px; width: 100%; }
-        .tool-result { font-size: 2rem; font-weight: bold; color: var(--blue-neon); text-align: center; margin-top: 15px; }
     </style>
 </head>
 <body>
@@ -280,7 +299,8 @@
             <ul class="navbar-nav ms-auto">
                 <li class="nav-item"><a class="nav-link" href="#tournamentsSection">Турниры</a></li>
                 <li class="nav-item"><a class="nav-link" href="#scrimsSection">Scrims</a></li>
-                <li class="nav-item"><a class="nav-link" href="#toolsSection">Скрим-тулзы</a></li>
+                <li class="nav-item"><a class="nav-link" href="#toolsSection">Тулзы</a></li>
+                <li class="nav-item"><a class="nav-link" href="#mapSection">Карта</a></li>
                 <li class="nav-item"><a class="nav-link" href="#trainingSection">Тренировка</a></li>
             </ul>
         </div>
@@ -366,7 +386,7 @@
         </div>
     </section>
 
-    <!-- НОВЫЕ ИНСТРУМЕНТЫ -->
+    <!-- ТУЛЗЫ -->
     <section class="events-section" id="toolsSection">
         <h2><i class="bi bi-tools text-info me-2"></i>Скрим-тулзы <span class="badge bg-info text-dark ms-2" style="font-size: 0.6rem; vertical-align: middle;">NEW</span></h2>
         <div class="row g-4">
@@ -403,6 +423,20 @@
                 </div>
             </div>
             
+        </div>
+    </section>
+
+    <!-- КАРТА -->
+    <section class="events-section" id="mapSection">
+        <h2><i class="bi bi-map-fill text-success me-2"></i>Карта острова</h2>
+        <div class="row">
+            <div class="col-lg-10 mx-auto">
+                <div class="map-container">
+                    <!-- Убедитесь, что файл называется map.png (или map.jpg) -->
+                    <img src="map.png" alt="Карта Fortnite" loading="lazy" onerror="this.src='https://placehold.co/1000x1000/222/fff?text=Map+Not+Found'">
+                </div>
+                <p class="text-center text-muted mt-3 small">Актуальная карта на текущий сезон</p>
+            </div>
         </div>
     </section>
 
@@ -578,14 +612,11 @@ function setupTournamentFilters() {
     }
 
     const filtersContainer = document.getElementById('tournamentFilters');
-    // Клонируем, чтобы сбросить старые слушатели
     const newFiltersContainer = filtersContainer.cloneNode(true);
     filtersContainer.parentNode.replaceChild(newFiltersContainer, filtersContainer);
 
     newFiltersContainer.querySelectorAll('[data-filter]').forEach(button => {
-        // Восстанавливаем активный класс
         button.classList.toggle('active', button.dataset.filter === activeFilter);
-        
         button.addEventListener('click', () => {
             activeFilter = button.dataset.filter;
             newFiltersContainer.querySelectorAll('[data-filter]').forEach(item =>
@@ -658,9 +689,8 @@ function setupTrainingHub() {
     });
 }
 
-// --- СКРИМ-ТУЛЗЫ (Калькулятор и Рулетка) ---
+// --- СКРИМ-ТУЛЗЫ ---
 function setupTools() {
-    // 1. Калькулятор
     const calcKills = document.getElementById('calcKills');
     const calcPlace = document.getElementById('calcPlace');
     const calcResult = document.getElementById('calcResult');
@@ -670,9 +700,8 @@ function setupTools() {
         let place = parseInt(calcPlace.value) || 25;
         if (place < 1) place = 1;
         if (place > 25) place = 25;
-        calcPlace.value = place; // Корректируем ввод
+        calcPlace.value = place;
 
-        // Формула: 1 килл = 1 очко. 1 место = 10 очков, 25 место = 1 очко.
         let placementPoints = 0;
         if (place === 1) placementPoints = 10;
         else if (place === 2) placementPoints = 8;
@@ -690,7 +719,6 @@ function setupTools() {
     calcPlace.addEventListener('input', calculatePoints);
     calculatePoints();
 
-    // 2. Рулетка
     const locations = [
         'Тилтед Тауэрс', 'Сэнди Спрингс', 'Плезант Парк', 'Ретейл Роу', 
         'Лути Лейк', 'Слэппи Шорс', 'Кэтти Корнер', 'Лейзи Лейк',
@@ -712,14 +740,13 @@ function setupTools() {
             
             if (spins >= maxSpins) {
                 clearInterval(interval);
-                rouletteResult.style.color = '#ffd60a'; // Желтый приз
+                rouletteResult.style.color = '#ffd60a';
                 rouletteResult.style.opacity = '1';
             }
         }, 100);
     });
 }
 
-// --- ИНИЦИАЛИЗАЦИЯ ---
 window.addEventListener('load', () => {
     renderTournaments();
     setupTrainingHub();
