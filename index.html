@@ -8,6 +8,10 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <!-- Библиотека Leaflet для интерактивной карты -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
     <style>
         :root {
@@ -255,44 +259,19 @@
             border: 1px dashed rgba(255,255,255,.2); border-radius: 14px;
         }
 
-        /* --- КАРТА --- */
-        .map-container {
+        /* --- КАРТА (LEAFLET) --- */
+        #map {
+            height: 600px; /* Высота карты */
+            width: 100%;
             border-radius: 20px;
-            overflow: hidden;
             border: 2px solid rgba(59, 130, 246, 0.3);
             box-shadow: 0 10px 40px rgba(0,0,0,0.5);
-            position: relative;
-            background: #000;
-            display: block; /* Чтобы ссылка занимала весь блок */
-        }
-        .map-container img {
-            width: 100%;
-            height: auto;
-            display: block;
-            transition: transform 0.5s ease;
-        }
-        .map-container:hover img {
-            transform: scale(1.02);
+            z-index: 1; /* Чтобы карта не перекрывала навбар */
         }
         
-        /* Подсказка при наведении на карту */
-        .map-container::after {
-            content: '🔍 Нажмите, чтобы увеличить';
-            position: absolute;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: rgba(0,0,0,0.8);
-            color: #fff;
-            padding: 8px 15px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            opacity: 0;
-            transition: opacity 0.3s;
-            pointer-events: none;
-        }
-        .map-container:hover::after {
-            opacity: 1;
+        /* Делаем фон Leaflet темным */
+        .leaflet-container {
+            background: #141416 !important;
         }
 
         /* --- ТУЛЗЫ --- */
@@ -447,18 +426,11 @@
         </div>
     </section>
 
-    <!-- КАРТА -->
+    <!-- КАРТА (ИНТЕРАКТИВНАЯ) -->
     <section class="events-section" id="mapSection">
-        <h2><i class="bi bi-map-fill text-success me-2"></i>Карта острова</h2>
-        <div class="row">
-            <div class="col-lg-10 mx-auto">
-                <!-- Обернули картинку в тег <a>, чтобы она открывалась в полном размере -->
-                <a href="map.png" target="_blank" class="map-container">
-                    <img src="map.png" alt="Карта Fortnite" loading="lazy" onerror="this.src='https://placehold.co/1000x1000/222/fff?text=Map+Not+Found'">
-                </a>
-                <p class="text-center text-muted mt-3 small">Актуальная карта на текущий сезон. Нажмите, чтобы открыть в полном размере.</p>
-            </div>
-        </div>
+        <h2><i class="bi bi-map-fill text-success me-2"></i>Интерактивная карта</h2>
+        <p class="text-muted mb-3">Приближайте колесиком мыши или кнопками, перетаскивайте карту зажатой левой кнопкой.</p>
+        <div id="map"></div>
     </section>
 
     <!-- Тренировочный центр -->
@@ -768,10 +740,42 @@ function setupTools() {
     });
 }
 
+// --- ИНИЦИАЛИЗАЦИЯ КАРТЫ ---
+function initMap() {
+    // Проверяем, загрузилась ли библиотека
+    if (typeof L === 'undefined') {
+        document.getElementById('map').innerHTML = '<div class="p-4 text-center text-danger">Библиотека карты не загрузилась. Проверьте интернет.</div>';
+        return;
+    }
+
+    // Размеры нашего изображения карты (примерные, для координат)
+    const mapWidth = 2048;
+    const mapHeight = 2048;
+    // Начальная точка (центр)
+    const bounds = [[0, 0], [mapHeight, mapWidth]];
+
+    // Создаем карту
+    const map = L.map('map', {
+        crs: L.CRS.Simple, // Простая система координат для картинок
+        minZoom: -1,
+        maxZoom: 2,
+        zoomControl: true
+    });
+
+    // Добавляем картинку
+    // Если у вас map.jpg, поменяйте на map.jpg
+    const image = L.imageOverlay('map.png', bounds).addTo(map);
+
+    // Центрируем карту
+    map.fitBounds(bounds);
+}
+
+// --- ЗАПУСК ---
 window.addEventListener('load', () => {
     renderTournaments();
     setupTrainingHub();
     setupTools();
+    initMap(); // Инициализация карты
     setInterval(updateTimers, 1000);
 });
 </script>
