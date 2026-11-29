@@ -245,7 +245,7 @@
             <div class="col-lg-7">
                 <div class="tool-card">
                     <h3 class="event-title mb-3">Калькулятор очков</h3>
-                    <p class="text-muted small mb-3">1 место = 9 очков · 2–5 место = 4 очка · 6–25 место = 2 очка · 1 килл = 7 очков</p>
+                    <p class="text-muted small mb-3">1 место = 9 · 2–5 место = 4 · 6–25 место = 2 · 1 килл = <strong class="text-warning">7</strong></p>
                     <div class="row g-3">
                         <div class="col-6">
                             <label class="text-muted small mb-1">Убийства</label>
@@ -671,6 +671,7 @@ function setupTools() {
         else if (place >= 2 && place <= 5) placementPoints = 4;
         else if (place >= 6 && place <= 25) placementPoints = 2;
 
+        // Изменено: килл теперь дает 7 очков
         const total = placementPoints + (kills * 7);
         calcResult.textContent = `${total} очков`;
     }
@@ -765,6 +766,7 @@ function setupTeamHub() {
             placementPoints = 2;
         }
 
+        // Изменено: килл теперь дает 7 очков
         const killPoints = kills * 7;
         return placementPoints + killPoints;
     }
