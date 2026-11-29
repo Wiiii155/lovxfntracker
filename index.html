@@ -261,15 +261,20 @@
 
         /* --- КАРТА (LEAFLET) --- */
         #map {
-            height: 600px; /* Высота карты */
+            height: 750px; /* Увеличили высоту для нормального отображения */
             width: 100%;
             border-radius: 20px;
             border: 2px solid rgba(59, 130, 246, 0.3);
             box-shadow: 0 10px 40px rgba(0,0,0,0.5);
-            z-index: 1; /* Чтобы карта не перекрывала навбар */
+            z-index: 1;
+            background: #141416; /* Темный фон пока грузится */
         }
         
-        /* Делаем фон Leaflet темным */
+        /* Убираем артефакты и делаем сглаживание картинки */
+        .leaflet-image-layer {
+            image-rendering: auto; /* Плавное масштабирование */
+        }
+        
         .leaflet-container {
             background: #141416 !important;
         }
@@ -742,32 +747,32 @@ function setupTools() {
 
 // --- ИНИЦИАЛИЗАЦИЯ КАРТЫ ---
 function initMap() {
-    // Проверяем, загрузилась ли библиотека
     if (typeof L === 'undefined') {
         document.getElementById('map').innerHTML = '<div class="p-4 text-center text-danger">Библиотека карты не загрузилась. Проверьте интернет.</div>';
         return;
     }
 
-    // Размеры нашего изображения карты (примерные, для координат)
-    const mapWidth = 2048;
-    const mapHeight = 2048;
-    // Начальная точка (центр)
-    const bounds = [[0, 0], [mapHeight, mapWidth]];
-
-    // Создаем карту
     const map = L.map('map', {
         crs: L.CRS.Simple, // Простая система координат для картинок
         minZoom: -1,
-        maxZoom: 2,
+        maxZoom: 3,
         zoomControl: true
     });
 
+    // Задаем "виртуальные" координаты для карты (ширина x высота)
+    // Если картинка 16:9, то 1920x1080. Мы делаем 2000x1000, чтобы карта была широкой.
+    const width = 2000;
+    const height = 1000;
+    const bounds = [[0, 0], [height, width]];
+
     // Добавляем картинку
-    // Если у вас map.jpg, поменяйте на map.jpg
     const image = L.imageOverlay('map.png', bounds).addTo(map);
 
-    // Центрируем карту
+    // Центрируем и подгоняем под размеры блока
     map.fitBounds(bounds);
+    
+    // Небольшая подстройка зума, чтобы карта не была слишком мелкой
+    map.setZoom(-0.5); 
 }
 
 // --- ЗАПУСК ---
@@ -775,7 +780,7 @@ window.addEventListener('load', () => {
     renderTournaments();
     setupTrainingHub();
     setupTools();
-    initMap(); // Инициализация карты
+    initMap();
     setInterval(updateTimers, 1000);
 });
 </script>
