@@ -261,28 +261,133 @@
 
         /* --- КАРТА (LEAFLET) --- */
         #map {
-            height: 750px; /* Увеличили высоту для нормального отображения */
+            height: 750px;
             width: 100%;
             border-radius: 20px;
             border: 2px solid rgba(59, 130, 246, 0.3);
             box-shadow: 0 10px 40px rgba(0,0,0,0.5);
             z-index: 1;
-            background: #141416; /* Темный фон пока грузится */
+            background: #141416;
         }
-        
-        /* Убираем артефакты и делаем сглаживание картинки */
-        .leaflet-image-layer {
-            image-rendering: auto; /* Плавное масштабирование */
-        }
-        
-        .leaflet-container {
-            background: #141416 !important;
-        }
+        .leaflet-image-layer { image-rendering: auto; }
+        .leaflet-container { background: #141416 !important; }
 
         /* --- ТУЛЗЫ --- */
         .tool-card { background: rgba(30,30,35,0.6); border-radius: 16px; border: 1px solid rgba(255,255,255,0.05); padding: 20px; height: 100%; }
         .tool-input { background: rgba(0,0,0,0.3); border: 1px solid #555; color: #fff; border-radius: 8px; padding: 10px; width: 100%; }
         .tool-result { font-size: 2rem; font-weight: bold; color: var(--blue-neon); text-align: center; margin-top: 15px; }
+
+        /* ===== TEAM HUB ===== */
+        .team-hub {
+            background: linear-gradient(135deg, rgba(59,130,246,.08), rgba(233,69,96,.08));
+            border: 1px solid rgba(59,130,246,.2);
+            border-radius: 20px;
+            padding: 22px;
+        }
+        .hub-card {
+            height: 100%;
+            padding: 25px;
+            background: rgba(25,25,31,.9);
+            border: 1px solid rgba(255,255,255,.09);
+            border-radius: 16px;
+            transition: .3s;
+        }
+        .hub-card:hover {
+            border-color: rgba(59,130,246,.5);
+            box-shadow: 0 10px 30px rgba(0,0,0,.25);
+        }
+        .hub-card h3 { font-size: 1.2rem; font-weight: 800; margin-bottom: 10px; }
+        .hub-muted { color: #999eaa; font-size: .85rem; }
+        .roster-slot {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 13px;
+            margin-top: 12px;
+            background: rgba(255,255,255,.035);
+            border: 1px solid rgba(255,255,255,.07);
+            border-radius: 12px;
+        }
+        .role-icon { font-size: 1.6rem; }
+        .roster-slot label, .hub-card > label {
+            display: block;
+            font-size: .75rem;
+            font-weight: 700;
+            color: #a0a0a5;
+            margin-bottom: 5px;
+        }
+        .hub-input {
+            display: block;
+            width: 100%;
+            background: #17171d;
+            color: white;
+            border: 1px solid #41414a;
+            border-radius: 9px;
+            padding: 11px 13px;
+            outline: none;
+            resize: vertical;
+        }
+        .hub-input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 10px rgba(59,130,246,.2);
+        }
+        .match-preview {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            background: rgba(59,130,246,.08);
+            border: 1px solid rgba(59,130,246,.2);
+            border-radius: 12px;
+            margin-top: 20px;
+            padding: 18px;
+        }
+        .hub-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #e94560;
+            line-height: 1.4;
+        }
+        .hub-stat {
+            padding: 20px 10px;
+            text-align: center;
+            background: rgba(255,255,255,.035);
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 12px;
+        }
+        .hub-stat span {
+            color: #999eaa;
+            font-size: .75rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .match-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding: 13px;
+            margin-bottom: 9px;
+            background: rgba(255,255,255,.035);
+            border: 1px solid rgba(255,255,255,.07);
+            border-radius: 10px;
+        }
+        .match-row strong { color: #3b82f6; }
+        .match-delete {
+            background: transparent;
+            border: 1px solid rgba(233,69,96,.4);
+            color: #e94560;
+            border-radius: 7px;
+            padding: 5px 10px;
+        }
+        .match-delete:hover { background: #e94560; color: white; }
+
+        @media(max-width:576px) {
+            .team-hub { padding: 12px; }
+            .hub-card { padding: 17px; }
+            .hub-number { font-size: 1.6rem; }
+        }
 
         @keyframes glow {
             0% { text-shadow: 0 0 10px rgba(233, 69, 96, 0.3); }
@@ -306,6 +411,7 @@
                 <li class="nav-item"><a class="nav-link" href="#scrimsSection">Scrims</a></li>
                 <li class="nav-item"><a class="nav-link" href="#toolsSection">Тулзы</a></li>
                 <li class="nav-item"><a class="nav-link" href="#mapSection">Карта</a></li>
+                <li class="nav-item"><a class="nav-link" href="#teamHubSection">Team Hub</a></li>
                 <li class="nav-item"><a class="nav-link" href="#trainingSection">Тренировка</a></li>
             </ul>
         </div>
@@ -436,6 +542,168 @@
         <h2><i class="bi bi-map-fill text-success me-2"></i>Интерактивная карта</h2>
         <p class="text-muted mb-3">Приближайте колесиком мыши или кнопками, перетаскивайте карту зажатой левой кнопкой.</p>
         <div id="map"></div>
+    </section>
+
+    <!-- TEAM HUB -->
+    <section class="events-section" id="teamHubSection">
+        <h2><i class="bi bi-people-fill text-info me-2"></i>Team Hub</h2>
+
+        <div class="team-hub">
+            <div class="row g-4">
+
+                <!-- Состав команды -->
+                <div class="col-lg-6">
+                    <div class="hub-card">
+                        <h3><i class="bi bi-shield-fill me-2"></i>Мой состав</h3>
+                        <p class="hub-muted">Настрой роли и заполни никнеймы игроков.</p>
+
+                        <div class="roster-slot">
+                            <span class="role-icon">👑</span>
+                            <div class="flex-grow-1">
+                                <label>IGL / Капитан</label>
+                                <input id="igl" class="hub-input" placeholder="Epic Games Name">
+                            </div>
+                        </div>
+
+                        <div class="roster-slot">
+                            <span class="role-icon">🎯</span>
+                            <div class="flex-grow-1">
+                                <label>Fragger</label>
+                                <input id="fragger" class="hub-input" placeholder="Epic Games Name">
+                            </div>
+                        </div>
+
+                        <div class="roster-slot">
+                            <span class="role-icon">🛡️</span>
+                            <div class="flex-grow-1">
+                                <label>Support</label>
+                                <input id="support" class="hub-input" placeholder="Epic Games Name">
+                            </div>
+                        </div>
+
+                        <div class="roster-slot">
+                            <span class="role-icon">⚡</span>
+                            <div class="flex-grow-1">
+                                <label>Flex / Substitute</label>
+                                <input id="flex" class="hub-input" placeholder="Epic Games Name">
+                            </div>
+                        </div>
+
+                        <button class="btn-action btn-action-primary w-100 mt-3" type="button" id="saveRoster">
+                            <i class="bi bi-save me-1"></i> Сохранить состав
+                        </button>
+
+                        <button class="btn-action btn-action-outline w-100 mt-2" type="button" id="copyRoster">
+                            <i class="bi bi-clipboard me-1"></i> Скопировать состав
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Match tracker -->
+                <div class="col-lg-6">
+                    <div class="hub-card">
+                        <h3><i class="bi bi-controller me-2"></i>Match Tracker</h3>
+                        <p class="hub-muted">Записывай результаты каждой игры.</p>
+
+                        <label>Количество убийств</label>
+                        <input type="number" id="matchKills" class="hub-input" min="0" value="0">
+
+                        <label class="mt-3">Занятое место</label>
+                        <select id="matchPlace" class="hub-input">
+                            <option value="1">1 место</option>
+                            <option value="2">2 место</option>
+                            <option value="3">3 место</option>
+                            <option value="4">4 место</option>
+                            <option value="5">5 место</option>
+                            <option value="6">6 место</option>
+                            <option value="7">7 место</option>
+                            <option value="8">8 место</option>
+                            <option value="9">9 место</option>
+                            <option value="10">10 место</option>
+                            <option value="15">11–15 место</option>
+                            <option value="20">16–20 место</option>
+                            <option value="25">21–25 место</option>
+                        </select>
+
+                        <div class="match-preview">
+                            <div>
+                                <span class="hub-muted">Очки за игру</span>
+                                <div class="hub-number" id="matchPoints">10</div>
+                            </div>
+                            <div>
+                                <span class="hub-muted">Убийства</span>
+                                <div class="hub-number" id="matchKillsPreview">0</div>
+                            </div>
+                        </div>
+
+                        <button class="btn-action btn-action-primary w-100 mt-3" type="button" id="saveMatch">
+                            <i class="bi bi-plus-circle me-1"></i> Добавить результат
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Статистика -->
+                <div class="col-12">
+                    <div class="hub-card">
+                        <h3><i class="bi bi-graph-up-arrow me-2"></i>Командная статистика</h3>
+
+                        <div class="row g-3 mt-2">
+                            <div class="col-6 col-lg-3">
+                                <div class="hub-stat">
+                                    <div id="totalMatches" class="hub-number">0</div>
+                                    <span>Матчи</span>
+                                </div>
+                            </div>
+                            <div class="col-6 col-lg-3">
+                                <div class="hub-stat">
+                                    <div id="totalKills" class="hub-number">0</div>
+                                    <span>Убийства</span>
+                                </div>
+                            </div>
+                            <div class="col-6 col-lg-3">
+                                <div class="hub-stat">
+                                    <div id="totalPoints" class="hub-number">0</div>
+                                    <span>Очки</span>
+                                </div>
+                            </div>
+                            <div class="col-6 col-lg-3">
+                                <div class="hub-stat">
+                                    <div id="averagePlace" class="hub-number">0</div>
+                                    <span>Среднее место</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h4 class="mt-4 mb-3">История матчей</h4>
+                        <div id="matchHistory">
+                            <p class="hub-muted">Пока нет записанных матчей.</p>
+                        </div>
+
+                        <button class="btn-action btn-action-outline w-100 mt-3" type="button" id="clearMatches">
+                            <i class="bi bi-trash me-1"></i> Очистить историю
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Тактический блокнот -->
+                <div class="col-12">
+                    <div class="hub-card">
+                        <h3><i class="bi bi-journal-text me-2"></i>Тактический блокнот</h3>
+                        <p class="hub-muted">
+                            Записывай дропы, ротации, стратегии и ошибки команды.
+                        </p>
+
+                        <textarea id="teamNotes" class="hub-input" rows="5" placeholder="DROP: ...&#10;ROTATION: ...&#10;ENDGAME: ...&#10;MISTAKES: ..."></textarea>
+
+                        <button class="btn-action btn-action-primary mt-3 w-100" type="button" id="saveNotes">
+                            <i class="bi bi-save me-1"></i> Сохранить заметки
+                        </button>
+                        <div id="notesStatus" class="hub-muted mt-2"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
     </section>
 
     <!-- Тренировочный центр -->
@@ -753,26 +1021,172 @@ function initMap() {
     }
 
     const map = L.map('map', {
-        crs: L.CRS.Simple, // Простая система координат для картинок
+        crs: L.CRS.Simple,
         minZoom: -1,
         maxZoom: 3,
         zoomControl: true
     });
 
-    // Задаем "виртуальные" координаты для карты (ширина x высота)
-    // Если картинка 16:9, то 1920x1080. Мы делаем 2000x1000, чтобы карта была широкой.
     const width = 2000;
     const height = 1000;
     const bounds = [[0, 0], [height, width]];
 
-    // Добавляем картинку
     const image = L.imageOverlay('map.png', bounds).addTo(map);
-
-    // Центрируем и подгоняем под размеры блока
     map.fitBounds(bounds);
-    
-    // Небольшая подстройка зума, чтобы карта не была слишком мелкой
     map.setZoom(-0.5); 
+}
+
+/* ==========================================
+   TEAM HUB (Логика)
+   ========================================== */
+function setupTeamHub() {
+    const $ = id => document.getElementById(id);
+
+    const readStorage = (key, fallback) => {
+        try {
+            const value = JSON.parse(localStorage.getItem(key));
+            return value ?? fallback;
+        } catch {
+            return fallback;
+        }
+    };
+
+    let matches = readStorage('lovxfnMatches', []);
+    const roles = ['igl', 'fragger', 'support', 'flex'];
+
+    function escapeHTML(value) {
+        return String(value).replace(/[&<>"']/g, char => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        })[char]);
+    }
+
+    function placementPoints(place) {
+        if (place === 1) return 10;
+        if (place === 2) return 8;
+        if (place === 3) return 6;
+        if (place <= 5) return 4;
+        if (place <= 10) return 2;
+        if (place <= 15) return 1;
+        return 0;
+    }
+
+    function getPoints(kills, place) {
+        return kills + placementPoints(place);
+    }
+
+    const savedRoster = readStorage('lovxfnRoster', {});
+    roles.forEach(role => {
+        $(role).value = savedRoster[role] || '';
+    });
+
+    $('saveRoster').addEventListener('click', () => {
+        const roster = {};
+        roles.forEach(role => { roster[role] = $(role).value.trim(); });
+        localStorage.setItem('lovxfnRoster', JSON.stringify(roster));
+
+        $('saveRoster').innerHTML = '<i class="bi bi-check-circle me-1"></i> Состав сохранён!';
+        setTimeout(() => { $('saveRoster').innerHTML = '<i class="bi bi-save me-1"></i> Сохранить состав'; }, 1800);
+    });
+
+    $('copyRoster').addEventListener('click', async () => {
+        const names = {
+            'IGL / Капитан': $('igl').value,
+            'Fragger': $('fragger').value,
+            'Support': $('support').value,
+            'Flex / Substitute': $('flex').value
+        };
+        const text = 'LOVXFN TEAM\n\n' + Object.entries(names).map(([role, name]) => `${role}: ${name || 'Не назначен'}`).join('\n');
+        try {
+            await navigator.clipboard.writeText(text);
+            $('copyRoster').textContent = 'Скопировано!';
+        } catch {
+            $('copyRoster').textContent = 'Не удалось скопировать';
+        }
+        setTimeout(() => { $('copyRoster').innerHTML = '<i class="bi bi-clipboard me-1"></i> Скопировать состав'; }, 1800);
+    });
+
+    function previewMatch() {
+        const kills = Math.max(0, Math.min(999, Number($('matchKills').value) || 0));
+        const place = Number($('matchPlace').value);
+        $('matchPoints').textContent = getPoints(kills, place);
+        $('matchKillsPreview').textContent = kills;
+    }
+
+    $('matchKills').addEventListener('input', previewMatch);
+    $('matchPlace').addEventListener('change', previewMatch);
+
+    $('saveMatch').addEventListener('click', () => {
+        const kills = Math.max(0, Math.min(999, Number($('matchKills').value) || 0));
+        const place = Number($('matchPlace').value);
+        matches.push({
+            id: Date.now() + Math.random(),
+            kills,
+            place,
+            points: getPoints(kills, place),
+            date: new Date().toLocaleDateString('ru-RU')
+        });
+        localStorage.setItem('lovxfnMatches', JSON.stringify(matches));
+        $('matchKills').value = 0;
+        $('matchPlace').value = 1;
+        previewMatch();
+        renderMatches();
+    });
+
+    function renderMatches() {
+        const totalKills = matches.reduce((sum, m) => sum + m.kills, 0);
+        const totalPoints = matches.reduce((sum, m) => sum + m.points, 0);
+        const average = matches.length ? (matches.reduce((sum, m) => sum + m.place, 0) / matches.length).toFixed(1) : 0;
+
+        $('totalMatches').textContent = matches.length;
+        $('totalKills').textContent = totalKills;
+        $('totalPoints').textContent = totalPoints;
+        $('averagePlace').textContent = average;
+
+        if (!matches.length) {
+            $('matchHistory').innerHTML = '<p class="hub-muted">Пока нет записанных матчей.</p>';
+            return;
+        }
+
+        $('matchHistory').innerHTML = [...matches].reverse().map((match, index) => `
+            <div class="match-row">
+                <div>
+                    <strong>GAME #${matches.length - index}</strong>
+                    <div class="hub-muted">${escapeHTML(match.date)}</div>
+                </div>
+                <div><span>🏆 ${match.place} место</span></div>
+                <div><span>💀 ${match.kills} kills</span></div>
+                <div><strong>${match.points} очков</strong></div>
+                <button class="match-delete" type="button" data-delete-match="${escapeHTML(match.id)}"><i class="bi bi-trash"></i></button>
+            </div>
+        `).join('');
+    }
+
+    $('matchHistory').addEventListener('click', e => {
+        const button = e.target.closest('[data-delete-match]');
+        if (!button) return;
+        const id = button.dataset.deleteMatch;
+        matches = matches.filter(match => String(match.id) !== id);
+        localStorage.setItem('lovxfnMatches', JSON.stringify(matches));
+        renderMatches();
+    });
+
+    $('clearMatches').addEventListener('click', () => {
+        if (!matches.length) return;
+        if (!confirm('Точно удалить всю историю матчей?')) return;
+        matches = [];
+        localStorage.setItem('lovxfnMatches', JSON.stringify(matches));
+        renderMatches();
+    });
+
+    $('teamNotes').value = localStorage.getItem('lovxfnNotes') || '';
+    $('saveNotes').addEventListener('click', () => {
+        localStorage.setItem('lovxfnNotes', $('teamNotes').value);
+        $('notesStatus').textContent = '✓ Заметки успешно сохранены!';
+        setTimeout(() => { $('notesStatus').textContent = ''; }, 2500);
+    });
+
+    previewMatch();
+    renderMatches();
 }
 
 // --- ЗАПУСК ---
@@ -781,6 +1195,7 @@ window.addEventListener('load', () => {
     setupTrainingHub();
     setupTools();
     initMap();
+    setupTeamHub(); // Запуск Team Hub
     setInterval(updateTimers, 1000);
 });
 </script>
