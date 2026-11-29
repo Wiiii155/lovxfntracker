@@ -1,65 +1,69 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>lovxfn – Трекер Fortnite & Турниры</title>
-
+    <title>lovxfn – Fortnite Tracker & Tournaments</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     
-    <!-- Библиотека Leaflet для интерактивной карты -->
+    <!-- Leaflet для карты -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
     <style>
         :root {
             --primary: #e94560;
-            --primary-hover: #c62a44;
-            --bg-dark: #141416;
-            --bg-card: rgba(35, 35, 40, 0.85);
-            --text-main: #ffffff;
-            --text-muted: #a0a0a5;
+            --primary-hv: #c62a44;
+            --bg-dark: #131317; /* Очень темный фон */
+            --bg-card: #2e2e35; /* Фон карточек */
+            --text-main: #f4f4f4;
+            --text-muted: #a1a1aa;
             --blue-neon: #3b82f6;
         }
 
         body {
             background-color: var(--bg-dark);
-            background-image: radial-gradient(circle at top right, rgba(233, 69, 96, 0.05), transparent 40%),
-                              radial-gradient(circle at bottom left, rgba(59, 130, 246, 0.05), transparent 40%);
+            /* Красивые градиентные пятна на фоне */
+            background-image: radial-gradient(circle at 20% 30%, rgba(233, 69, 96, 0.05), transparent 40%),
+                              radial-gradient(circle at 80% 70%, rgba(59, 130, 246, 0.05), transparent 40%);
+            background-size: cover;
             color: var(--text-main);
             font-family: 'Montserrat', sans-serif;
             min-height: 100vh;
         }
 
-        /* --- ЧЕРНАЯ ПАНЕЛЬ СВЕРХУ --- */
+        /* --- НАВИГАЦИЯ --- */
         .navbar {
-            background: #141416 !important;
-            border-bottom: 2px solid var(--blue-neon);
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            background: #212129;
+            box-shadow: 0 4px 8px rgba(0,0,0,.55);
             padding: 15px 0;
         }
         .navbar-brand {
-            font-size: 2rem;
+            font-size: 1.75rem;
             font-weight: 800;
             color: var(--primary) !important;
-            letter-spacing: 2px;
+            letter-spacing: 1px;
             text-transform: uppercase;
             animation: glow 2.5s infinite alternate;
         }
         .nav-link {
-            color: #e2e8f0 !important;
+            color: #c4c4d0 !important;
             font-weight: 600;
-            transition: 0.3s;
-            position: relative;
+            transition: .3s;
         }
-        .nav-link:hover { color: #fff !important; text-shadow: 0 0 10px var(--blue-neon); }
+        .nav-link:hover {
+            color: #fff !important;
+            text-shadow: 0 0 10px var(--blue-neon);
+        }
 
         /* --- ПОИСК --- */
         .search-box { max-width: 700px; margin: 60px auto; }
         .form-control {
-            background: rgba(20, 20, 25, 0.8);
+            background: #1a1a20;
             border: 2px solid #333;
             color: #fff;
             border-radius: 12px 0 0 12px;
@@ -68,7 +72,7 @@
             transition: 0.3s;
         }
         .form-control:focus {
-            background: rgba(20, 20, 25, 0.95);
+            background: #22222a;
             border-color: var(--primary);
             box-shadow: 0 0 15px rgba(233, 69, 96, 0.3);
             color: #fff;
@@ -84,36 +88,10 @@
             transition: 0.3s;
         }
         .btn-custom:hover, .btn-custom:disabled {
-            background: var(--primary-hover);
+            background: var(--primary-hv);
             box-shadow: 0 0 20px rgba(233, 69, 96, 0.5);
             color: white;
         }
-
-        /* --- СТАТИСТИКА --- */
-        #results {
-            background: rgba(30, 30, 35, 0.6);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            border: 1px solid rgba(255,255,255,0.05);
-            padding: 40px 20px;
-            margin-bottom: 50px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        }
-        .stat-card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px;
-            padding: 25px 15px;
-            transition: 0.3s;
-            text-align: center;
-        }
-        .stat-card:hover {
-            background: rgba(255, 255, 255, 0.06);
-            transform: translateY(-5px);
-            border-color: var(--primary);
-        }
-        .stat-value { color: var(--primary); font-size: 2.5rem; font-weight: 800; line-height: 1; }
-        .stat-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); margin-top: 10px; font-weight: 600; }
 
         /* --- СЕКЦИИ --- */
         .events-section { margin: 80px 0; }
@@ -131,19 +109,18 @@
         /* --- КАРТОЧКИ --- */
         .event-card {
             background: var(--bg-card);
-            backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.05);
             border-radius: 16px;
             overflow: hidden;
             display: flex;
             flex-direction: column;
             height: 100%;
-            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s, border-color 0.3s;
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
         }
         .event-card:hover {
-            transform: translateY(-8px) scale(1.02);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.6), 0 0 20px rgba(233, 69, 96, 0.2);
-            border-color: rgba(233, 69, 96, 0.5);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5), 0 0 20px rgba(233, 69, 96, 0.15);
+            border-color: rgba(233, 69, 96, 0.3);
         }
         
         .event-img {
@@ -153,12 +130,12 @@
             transition: transform 0.5s;
         }
         .event-card:hover .event-img {
-            transform: scale(1.1);
+            transform: scale(1.05);
         }
         
         .event-body { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; }
         .event-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; line-height: 1.4; color: var(--text-main); }
-        .event-info-row { display: flex; align-items: center; font-size: 0.9rem; color: #ccc; margin-bottom: 8px; font-weight: 500;}
+        .event-info-row { display: flex; align-items: center; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 8px; font-weight: 500;}
         .event-info-row i { color: var(--primary); margin-right: 10px; font-size: 1.1rem; }
 
         /* --- ТАЙМЕР --- */
@@ -170,10 +147,9 @@
             margin-top: auto;
             margin-bottom: 15px;
             text-align: center;
-            box-shadow: inset 0 0 10px rgba(233, 69, 96, 0.1);
         }
         .timer-label { font-size: 0.7rem; text-transform: uppercase; color: var(--primary); font-weight: 700; letter-spacing: 1px; }
-        .timer-value { font-family: monospace; font-size: 1.3rem; font-weight: bold; color: #fff; text-shadow: 0 0 10px rgba(233,69,96,0.5); }
+        .timer-value { font-family: monospace; font-size: 1.3rem; font-weight: bold; color: #fff; }
 
         /* --- БЕЙДЖИ --- */
         .badge-status {
@@ -200,14 +176,14 @@
             font-size: 0.9rem;
         }
         .btn-action-primary { background: var(--primary); color: #fff; border: 1px solid var(--primary); }
-        .btn-action-primary:hover { background: var(--primary-hover); color: #fff; box-shadow: 0 0 15px rgba(233,69,96,0.4); }
-        .btn-action-outline { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.3); }
-        .btn-action-outline:hover { background: rgba(255,255,255,0.1); border-color: #fff; color: #fff; }
+        .btn-action-primary:hover { background: var(--primary-hv); color: #fff; box-shadow: 0 0 15px rgba(233,69,96,0.4); }
+        .btn-action-outline { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.2); }
+        .btn-action-outline:hover { background: rgba(255,255,255,0.05); border-color: #fff; color: #fff; }
 
         /* --- ТРЕНИРОВОЧНЫЙ ЦЕНТР --- */
         .training-panel {
-            background: linear-gradient(135deg, rgba(59,130,246,.12), rgba(233,69,96,.10));
-            border: 1px solid rgba(255,255,255,.12);
+            background: linear-gradient(135deg, rgba(59,130,246,.08), rgba(233,69,96,.08));
+            border: 1px solid rgba(255,255,255,.1);
             border-radius: 18px;
             padding: 26px;
             margin: 35px 0 65px;
@@ -217,7 +193,7 @@
         .training-task {
             display: flex; align-items: center; gap: 12px;
             padding: 12px 14px; margin-bottom: 9px;
-            background: rgba(255,255,255,.045);
+            background: rgba(255,255,255,.03);
             border: 1px solid rgba(255,255,255,.08);
             border-radius: 10px;
         }
@@ -238,13 +214,12 @@
         }
 
         /* --- ФИЛЬТРЫ ТУРНИРОВ --- */
-        .tournament-tools {
-            display: flex; flex-wrap: wrap; gap: 10px; margin: -10px 0 25px;
-        }
+        .tournament-tools { display: flex; flex-wrap: wrap; gap: 10px; margin: -10px 0 25px; }
         .filter-chip {
             border: 1px solid rgba(255,255,255,.2); color: #fff;
             background: rgba(255,255,255,.04); border-radius: 30px;
             padding: 8px 15px; font-weight: 700; font-size: .85rem;
+            transition: 0.2s;
         }
         .filter-chip.active, .filter-chip:hover {
             background: var(--primary); border-color: var(--primary); color: #fff;
@@ -252,6 +227,7 @@
         .favorite-btn {
             border: 1px solid rgba(255,255,255,.22); color: #fff;
             background: transparent; border-radius: 9px; padding: 5px 10px;
+            transition: 0.2s;
         }
         .favorite-btn.active { color: #ffd60a; border-color: #ffd60a; }
         .empty-events {
@@ -261,133 +237,38 @@
 
         /* --- КАРТА (LEAFLET) --- */
         #map {
-            height: 750px;
-            width: 100%;
-            border-radius: 20px;
-            border: 2px solid rgba(59, 130, 246, 0.3);
+            height: 750px; width: 100%; border-radius: 20px;
+            border: 1px solid rgba(255,255,255,.1);
             box-shadow: 0 10px 40px rgba(0,0,0,0.5);
-            z-index: 1;
-            background: #141416;
+            z-index: 1; background: var(--bg-dark);
         }
         .leaflet-image-layer { image-rendering: auto; }
-        .leaflet-container { background: #141416 !important; }
+        .leaflet-container { background: var(--bg-dark) !important; }
 
         /* --- ТУЛЗЫ --- */
-        .tool-card { background: rgba(30,30,35,0.6); border-radius: 16px; border: 1px solid rgba(255,255,255,0.05); padding: 20px; height: 100%; }
-        .tool-input { background: rgba(0,0,0,0.3); border: 1px solid #555; color: #fff; border-radius: 8px; padding: 10px; width: 100%; }
+        .tool-card { background: var(--bg-card); border-radius: 16px; border: 1px solid rgba(255,255,255,0.05); padding: 20px; height: 100%; }
+        .tool-input { background: rgba(0,0,0,0.2); border: 1px solid #41414a; color: #fff; border-radius: 8px; padding: 10px; width: 100%; }
         .tool-result { font-size: 2rem; font-weight: bold; color: var(--blue-neon); text-align: center; margin-top: 15px; }
 
         /* ===== TEAM HUB ===== */
-        .team-hub {
-            background: linear-gradient(135deg, rgba(59,130,246,.08), rgba(233,69,96,.08));
-            border: 1px solid rgba(59,130,246,.2);
-            border-radius: 20px;
-            padding: 22px;
-        }
-        .hub-card {
-            height: 100%;
-            padding: 25px;
-            background: rgba(25,25,31,.9);
-            border: 1px solid rgba(255,255,255,.09);
-            border-radius: 16px;
-            transition: .3s;
-        }
-        .hub-card:hover {
-            border-color: rgba(59,130,246,.5);
-            box-shadow: 0 10px 30px rgba(0,0,0,.25);
-        }
+        .team-hub { background: var(--bg-card); border: 1px solid rgba(255,255,255,.05); border-radius: 20px; padding: 22px; }
+        .hub-card { height: 100%; padding: 25px; background: #23232b; border: 1px solid rgba(255,255,255,.05); border-radius: 16px; transition: .3s; }
+        .hub-card:hover { border-color: rgba(59,130,246,.4); }
         .hub-card h3 { font-size: 1.2rem; font-weight: 800; margin-bottom: 10px; }
-        .hub-muted { color: #999eaa; font-size: .85rem; }
-        .roster-slot {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            padding: 13px;
-            margin-top: 12px;
-            background: rgba(255,255,255,.035);
-            border: 1px solid rgba(255,255,255,.07);
-            border-radius: 12px;
-        }
+        .hub-muted { color: var(--text-muted); font-size: .85rem; }
+        .roster-slot { display: flex; align-items: center; gap: 14px; padding: 13px; margin-top: 12px; background: rgba(255,255,255,.02); border: 1px solid rgba(255,255,255,.05); border-radius: 12px; }
         .role-icon { font-size: 1.6rem; }
-        .roster-slot label, .hub-card > label {
-            display: block;
-            font-size: .75rem;
-            font-weight: 700;
-            color: #a0a0a5;
-            margin-bottom: 5px;
-        }
-        .hub-input {
-            display: block;
-            width: 100%;
-            background: #17171d;
-            color: white;
-            border: 1px solid #41414a;
-            border-radius: 9px;
-            padding: 11px 13px;
-            outline: none;
-            resize: vertical;
-        }
-        .hub-input:focus {
-            border-color: #3b82f6;
-            box-shadow: 0 0 10px rgba(59,130,246,.2);
-        }
-        .match-preview {
-            display: flex;
-            justify-content: space-around;
-            text-align: center;
-            background: rgba(59,130,246,.08);
-            border: 1px solid rgba(59,130,246,.2);
-            border-radius: 12px;
-            margin-top: 20px;
-            padding: 18px;
-        }
-        .hub-number {
-            font-size: 2rem;
-            font-weight: 800;
-            color: #e94560;
-            line-height: 1.4;
-        }
-        .hub-stat {
-            padding: 20px 10px;
-            text-align: center;
-            background: rgba(255,255,255,.035);
-            border: 1px solid rgba(255,255,255,.08);
-            border-radius: 12px;
-        }
-        .hub-stat span {
-            color: #999eaa;
-            font-size: .75rem;
-            text-transform: uppercase;
-            font-weight: 700;
-            letter-spacing: 1px;
-        }
-        .match-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            flex-wrap: wrap;
-            padding: 13px;
-            margin-bottom: 9px;
-            background: rgba(255,255,255,.035);
-            border: 1px solid rgba(255,255,255,.07);
-            border-radius: 10px;
-        }
-        .match-row strong { color: #3b82f6; }
-        .match-delete {
-            background: transparent;
-            border: 1px solid rgba(233,69,96,.4);
-            color: #e94560;
-            border-radius: 7px;
-            padding: 5px 10px;
-        }
-        .match-delete:hover { background: #e94560; color: white; }
-
-        @media(max-width:576px) {
-            .team-hub { padding: 12px; }
-            .hub-card { padding: 17px; }
-            .hub-number { font-size: 1.6rem; }
-        }
+        .roster-slot label, .hub-card > label { display: block; font-size: .75rem; font-weight: 700; color: var(--text-muted); margin-bottom: 5px; }
+        .hub-input { display: block; width: 100%; background: #17171d; color: white; border: 1px solid #41414a; border-radius: 9px; padding: 11px 13px; outline: none; resize: vertical; }
+        .hub-input:focus { border-color: var(--blue-neon); }
+        .match-preview { display: flex; justify-content: space-around; text-align: center; background: rgba(59,130,246,.05); border: 1px solid rgba(59,130,246,.15); border-radius: 12px; margin-top: 20px; padding: 18px; }
+        .hub-number { font-size: 2rem; font-weight: 800; color: var(--primary); line-height: 1.4; }
+        .hub-stat { padding: 20px 10px; text-align: center; background: rgba(255,255,255,.02); border: 1px solid rgba(255,255,255,.05); border-radius: 12px; }
+        .hub-stat span { color: var(--text-muted); font-size: .75rem; text-transform: uppercase; font-weight: 700; letter-spacing: 1px; }
+        .match-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 13px; margin-bottom: 9px; background: rgba(255,255,255,.02); border: 1px solid rgba(255,255,255,.05); border-radius: 10px; }
+        .match-row strong { color: var(--blue-neon); }
+        .match-delete { background: transparent; border: 1px solid rgba(233,69,96,.3); color: var(--primary); border-radius: 7px; padding: 5px 10px; transition: 0.2s; }
+        .match-delete:hover { background: var(--primary); color: white; }
 
         @keyframes glow {
             0% { text-shadow: 0 0 10px rgba(233, 69, 96, 0.3); }
@@ -434,14 +315,14 @@
         <div class="col-md-10">
             <h2 id="resultPlayerName" class="text-center mb-5" style="font-weight: 800; color: var(--blue-neon);"></h2>
             <div class="row g-4">
-                <div class="col-6 col-md-4"><div class="stat-card"><div class="stat-value" id="statWins">0</div><div class="stat-label">Победы</div></div></div>
-                <div class="col-6 col-md-4"><div class="stat-card"><div class="stat-value" id="statKills">0</div><div class="stat-label">Убийства</div></div></div>
-                <div class="col-6 col-md-4"><div class="stat-card"><div class="stat-value" id="statKD">0.0</div><div class="stat-label">K/D</div></div></div>
-                <div class="col-6 col-md-4"><div class="stat-card"><div class="stat-value" id="statMatches">0</div><div class="stat-label">Матчи</div></div></div>
+                <div class="col-6 col-md-4"><div class="tool-card text-center"><div class="hub-number" id="statWins">0</div><div class="hub-muted">Победы</div></div></div>
+                <div class="col-6 col-md-4"><div class="tool-card text-center"><div class="hub-number" id="statKills">0</div><div class="hub-muted">Убийства</div></div></div>
+                <div class="col-6 col-md-4"><div class="tool-card text-center"><div class="hub-number" id="statKD">0.0</div><div class="hub-muted">K/D</div></div></div>
+                <div class="col-6 col-md-4"><div class="tool-card text-center"><div class="hub-number" id="statMatches">0</div><div class="hub-muted">Матчи</div></div></div>
                 <div class="col-12 col-md-4">
-                    <div class="stat-card" style="border-color: var(--blue-neon);">
-                        <div class="stat-value" style="color: var(--blue-neon);" id="statWinRate">0%</div>
-                        <div class="stat-label">Win Rate</div>
+                    <div class="tool-card text-center" style="border-color: var(--blue-neon);">
+                        <div class="hub-number" style="color: var(--blue-neon);" id="statWinRate">0%</div>
+                        <div class="hub-muted">Win Rate</div>
                     </div>
                 </div>
             </div>
@@ -452,7 +333,7 @@
     <section class="events-section" id="tournamentsSection">
         <h2><i class="bi bi-trophy-fill text-warning me-2"></i>Расписание турниров</h2>
         
-        <div class="tournament-tools" id="tournamentFilters" aria-label="Фильтры турниров">
+        <div class="tournament-tools" id="tournamentFilters">
             <button class="filter-chip active" type="button" data-filter="all">Все турниры</button>
             <button class="filter-chip" type="button" data-filter="br">Battle Royale</button>
             <button class="filter-chip" type="button" data-filter="zb">Zero Build</button>
@@ -501,8 +382,6 @@
     <section class="events-section" id="toolsSection">
         <h2><i class="bi bi-tools text-info me-2"></i>Скрим-тулзы <span class="badge bg-info text-dark ms-2" style="font-size: 0.6rem; vertical-align: middle;">NEW</span></h2>
         <div class="row g-4">
-            
-            <!-- Калькулятор очков -->
             <div class="col-lg-7">
                 <div class="tool-card">
                     <h3 class="event-title mb-3">Калькулятор очков</h3>
@@ -519,25 +398,22 @@
                     <div class="tool-result" id="calcResult">0 очков</div>
                 </div>
             </div>
-
-            <!-- Рулетка дропа -->
             <div class="col-lg-5">
                 <div class="tool-card d-flex flex-column text-center">
                     <h3 class="event-title mb-3">Рулетка дропа</h3>
                     <p class="text-muted small">Не знаешь, куда прыгать? Доверься судьбе!</p>
                     <div class="my-auto py-4">
-                        <div id="rouletteResult" class="stat-value" style="font-size: 2rem; color: #ffd60a; transition: 0.3s;">Нажми кнопку</div>
+                        <div id="rouletteResult" class="hub-number" style="font-size: 2rem; color: #ffd60a; transition: 0.3s;">Нажми кнопку</div>
                     </div>
                     <button id="spinButton" class="btn-action btn-action-primary w-100 mt-2">
                         <i class="bi bi-shuffle me-1"></i> Крутить рулетку
                     </button>
                 </div>
             </div>
-            
         </div>
     </section>
 
-    <!-- КАРТА (ИНТЕРАКТИВНАЯ) -->
+    <!-- КАРТА -->
     <section class="events-section" id="mapSection">
         <h2><i class="bi bi-map-fill text-success me-2"></i>Интерактивная карта</h2>
         <p class="text-muted mb-3">Приближайте колесиком мыши или кнопками, перетаскивайте карту зажатой левой кнопкой.</p>
@@ -547,16 +423,12 @@
     <!-- TEAM HUB -->
     <section class="events-section" id="teamHubSection">
         <h2><i class="bi bi-people-fill text-info me-2"></i>Team Hub</h2>
-
         <div class="team-hub">
             <div class="row g-4">
-
-                <!-- Состав команды -->
                 <div class="col-lg-6">
                     <div class="hub-card">
                         <h3><i class="bi bi-shield-fill me-2"></i>Мой состав</h3>
                         <p class="hub-muted">Настрой роли и заполни никнеймы игроков.</p>
-
                         <div class="roster-slot">
                             <span class="role-icon">👑</span>
                             <div class="flex-grow-1">
@@ -564,7 +436,6 @@
                                 <input id="igl" class="hub-input" placeholder="Epic Games Name">
                             </div>
                         </div>
-
                         <div class="roster-slot">
                             <span class="role-icon">🎯</span>
                             <div class="flex-grow-1">
@@ -572,7 +443,6 @@
                                 <input id="fragger" class="hub-input" placeholder="Epic Games Name">
                             </div>
                         </div>
-
                         <div class="roster-slot">
                             <span class="role-icon">🛡️</span>
                             <div class="flex-grow-1">
@@ -580,7 +450,6 @@
                                 <input id="support" class="hub-input" placeholder="Epic Games Name">
                             </div>
                         </div>
-
                         <div class="roster-slot">
                             <span class="role-icon">⚡</span>
                             <div class="flex-grow-1">
@@ -588,43 +457,28 @@
                                 <input id="flex" class="hub-input" placeholder="Epic Games Name">
                             </div>
                         </div>
-
                         <button class="btn-action btn-action-primary w-100 mt-3" type="button" id="saveRoster">
                             <i class="bi bi-save me-1"></i> Сохранить состав
                         </button>
-
                         <button class="btn-action btn-action-outline w-100 mt-2" type="button" id="copyRoster">
                             <i class="bi bi-clipboard me-1"></i> Скопировать состав
                         </button>
                     </div>
                 </div>
-
-                <!-- Match tracker -->
                 <div class="col-lg-6">
                     <div class="hub-card">
                         <h3><i class="bi bi-controller me-2"></i>Match Tracker</h3>
                         <p class="hub-muted">Записывай результаты каждой игры.</p>
-
                         <label>Количество убийств</label>
                         <input type="number" id="matchKills" class="hub-input" min="0" value="0">
-
                         <label class="mt-3">Занятое место</label>
                         <select id="matchPlace" class="hub-input">
-                            <option value="1">1 место</option>
-                            <option value="2">2 место</option>
-                            <option value="3">3 место</option>
-                            <option value="4">4 место</option>
-                            <option value="5">5 место</option>
-                            <option value="6">6 место</option>
-                            <option value="7">7 место</option>
-                            <option value="8">8 место</option>
-                            <option value="9">9 место</option>
-                            <option value="10">10 место</option>
-                            <option value="15">11–15 место</option>
-                            <option value="20">16–20 место</option>
-                            <option value="25">21–25 место</option>
+                            <option value="1">1 место</option><option value="2">2 место</option><option value="3">3 место</option>
+                            <option value="4">4 место</option><option value="5">5 место</option><option value="6">6 место</option>
+                            <option value="7">7 место</option><option value="8">8 место</option><option value="9">9 место</option>
+                            <option value="10">10 место</option><option value="15">11–15 место</option>
+                            <option value="20">16–20 место</option><option value="25">21–25 место</option>
                         </select>
-
                         <div class="match-preview">
                             <div>
                                 <span class="hub-muted">Очки за игру</span>
@@ -635,78 +489,43 @@
                                 <div class="hub-number" id="matchKillsPreview">0</div>
                             </div>
                         </div>
-
                         <button class="btn-action btn-action-primary w-100 mt-3" type="button" id="saveMatch">
                             <i class="bi bi-plus-circle me-1"></i> Добавить результат
                         </button>
                     </div>
                 </div>
-
-                <!-- Статистика -->
                 <div class="col-12">
                     <div class="hub-card">
                         <h3><i class="bi bi-graph-up-arrow me-2"></i>Командная статистика</h3>
-
                         <div class="row g-3 mt-2">
-                            <div class="col-6 col-lg-3">
-                                <div class="hub-stat">
-                                    <div id="totalMatches" class="hub-number">0</div>
-                                    <span>Матчи</span>
-                                </div>
-                            </div>
-                            <div class="col-6 col-lg-3">
-                                <div class="hub-stat">
-                                    <div id="totalKills" class="hub-number">0</div>
-                                    <span>Убийства</span>
-                                </div>
-                            </div>
-                            <div class="col-6 col-lg-3">
-                                <div class="hub-stat">
-                                    <div id="totalPoints" class="hub-number">0</div>
-                                    <span>Очки</span>
-                                </div>
-                            </div>
-                            <div class="col-6 col-lg-3">
-                                <div class="hub-stat">
-                                    <div id="averagePlace" class="hub-number">0</div>
-                                    <span>Среднее место</span>
-                                </div>
-                            </div>
+                            <div class="col-6 col-lg-3"><div class="hub-stat"><div id="totalMatches" class="hub-number">0</div><span>Матчи</span></div></div>
+                            <div class="col-6 col-lg-3"><div class="hub-stat"><div id="totalKills" class="hub-number">0</div><span>Убийства</span></div></div>
+                            <div class="col-6 col-lg-3"><div class="hub-stat"><div id="totalPoints" class="hub-number">0</div><span>Очки</span></div></div>
+                            <div class="col-6 col-lg-3"><div class="hub-stat"><div id="averagePlace" class="hub-number">0</div><span>Среднее место</span></div></div>
                         </div>
-
                         <h4 class="mt-4 mb-3">История матчей</h4>
-                        <div id="matchHistory">
-                            <p class="hub-muted">Пока нет записанных матчей.</p>
-                        </div>
-
+                        <div id="matchHistory"><p class="hub-muted">Пока нет записанных матчей.</p></div>
                         <button class="btn-action btn-action-outline w-100 mt-3" type="button" id="clearMatches">
                             <i class="bi bi-trash me-1"></i> Очистить историю
                         </button>
                     </div>
                 </div>
-
-                <!-- Тактический блокнот -->
                 <div class="col-12">
                     <div class="hub-card">
                         <h3><i class="bi bi-journal-text me-2"></i>Тактический блокнот</h3>
-                        <p class="hub-muted">
-                            Записывай дропы, ротации, стратегии и ошибки команды.
-                        </p>
-
+                        <p class="hub-muted">Записывай дропы, ротации, стратегии и ошибки команды.</p>
                         <textarea id="teamNotes" class="hub-input" rows="5" placeholder="DROP: ...&#10;ROTATION: ...&#10;ENDGAME: ...&#10;MISTAKES: ..."></textarea>
-
                         <button class="btn-action btn-action-primary mt-3 w-100" type="button" id="saveNotes">
                             <i class="bi bi-save me-1"></i> Сохранить заметки
                         </button>
                         <div id="notesStatus" class="hub-muted mt-2"></div>
                     </div>
                 </div>
-
             </div>
         </div>
     </section>
 
-    <!-- Тренировочный центр -->
+    <!-- ТРЕНИРОВОЧНЫЙ ЦЕНТР -->
     <section class="training-panel" id="trainingSection">
         <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
             <div>
@@ -742,8 +561,6 @@
         </div>
     </section>
 </main>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
 <script>
 // --- ПОИСК ---
@@ -1195,7 +1012,7 @@ window.addEventListener('load', () => {
     setupTrainingHub();
     setupTools();
     initMap();
-    setupTeamHub(); // Запуск Team Hub
+    setupTeamHub();
     setInterval(updateTimers, 1000);
 });
 </script>
