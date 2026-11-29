@@ -245,6 +245,7 @@
             <div class="col-lg-7">
                 <div class="tool-card">
                     <h3 class="event-title mb-3">Калькулятор очков</h3>
+                    <p class="text-muted small mb-3">1 место = 9 очков · 2–5 место = 4 очка · 6–25 место = 2 очка · 1 килл = 7 очков</p>
                     <div class="row g-3">
                         <div class="col-6">
                             <label class="text-muted small mb-1">Убийства</label>
@@ -332,7 +333,6 @@
                         <label>Количество убийств</label>
                         <input type="number" id="matchKills" class="hub-input" min="0" value="0">
                         <label class="mt-3">Занятое место</label>
-                        <!-- ВАШ НОВЫЙ СЕЛЕКТОР -->
                         <select id="matchPlace" class="hub-input">
                             <option value="1">Victory Royale (+9)</option>
                             <option value="2">Top 2 (+4)</option>
@@ -652,32 +652,7 @@ function setupTrainingHub() {
         document.getElementById('warmupResult').innerHTML = `<strong>${idea.title}</strong><p class="mb-0 mt-2">${idea.text}</p>`;
     });
 }
-// --- ЕДИНАЯ СИСТЕМА ОЧКОВ LOVXFN ---
 
-function getPlacementPoints(place) {
-    let points = 0;
-
-    // Top 25 — Top 6: +2 за каждый достигнутый топ
-    for (let rank = 25; rank >= Math.max(place, 6); rank--) {
-        points += 2;
-    }
-
-    // Top 5 — Top 2: +4 за каждый достигнутый топ
-    for (let rank = 5; rank >= Math.max(place, 2); rank--) {
-        if (place <= 5) points += 4;
-    }
-
-    // Victory Royale: дополнительные 9 очков
-    if (place === 1) {
-        points += 9;
-    }
-
-    return points;
-}
-
-function calculateTotalPoints(place, kills) {
-    return getPlacementPoints(place) + (kills * 2);
-}
 // --- СКРИМ-ТУЛЗЫ ---
 function setupTools() {
     const calcKills = document.getElementById('calcKills');
@@ -685,26 +660,18 @@ function setupTools() {
     const calcResult = document.getElementById('calcResult');
 
     function calculatePoints() {
-        function calculatePoints() {
-    const kills = Math.max(0, Number(calcKills.value) || 0);
-    let place = Number(calcPlace.value) || 1;
-
-    place = Math.max(1, Math.min(25, place));
-    calcPlace.value = place;
-
-    const placementPoints = getPlacementPoints(place);
-    const killPoints = kills * 2;
-    const total = placementPoints + killPoints;
-
-    calcResult.textContent = `${total} очков`;
-}
+        const kills = parseInt(calcKills.value) || 0;
+        let place = parseInt(calcPlace.value) || 25;
+        if (place < 1) place = 1;
+        if (place > 25) place = 25;
+        calcPlace.value = place;
 
         let placementPoints = 0;
         if (place === 1) placementPoints = 9;
         else if (place >= 2 && place <= 5) placementPoints = 4;
         else if (place >= 6 && place <= 25) placementPoints = 2;
 
-        const total = placementPoints + (kills * 2);
+        const total = placementPoints + (kills * 7);
         calcResult.textContent = `${total} очков`;
     }
 
@@ -787,7 +754,6 @@ function setupTeamHub() {
         })[char]);
     }
 
-    // ВАША НОВАЯ ФУНКЦИЯ РАСЧЕТА
     function calculateMatchPoints(place, kills) {
         let placementPoints = 0;
 
@@ -799,7 +765,7 @@ function setupTeamHub() {
             placementPoints = 2;
         }
 
-        const killPoints = kills * 2;
+        const killPoints = kills * 7;
         return placementPoints + killPoints;
     }
 
