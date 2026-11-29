@@ -10,13 +10,19 @@
 
     <style>
         body { background:#2b2b2b; color:#fff; font-family:"Segoe UI", Tahoma, Geneva, Verdana, sans-serif; }
+        
+        /* Синяя панель */
         .navbar { background:#1e3a8a; border-bottom:3px solid #3b82f6; }
-.navbar-brand { color:#ffffff !important; font-size:1.8rem; font-weight:bold; }
+        .navbar-brand { color:#ffffff !important; font-size:1.8rem; font-weight:bold; }
+        .nav-link { color: #e0e0e0 !important; font-weight: 600; transition: color 0.2s; }
+        .nav-link:hover { color: #ffffff !important; }
+
         .search-box { max-width:600px; margin:50px auto 60px; }
         .form-control { background:#444; border:1px solid #666; color:#fff; }
         .form-control:focus { background:#4a4a4a; border-color:#e94560; box-shadow:0 0 0 .25rem rgba(233,69,96,.25)!important; color:#fff; }
         .btn-custom { background:#e94560; border:none; color:#fff; font-weight:bold; }
         .btn-custom:hover, .btn-custom:disabled{ background:#c62a44; }
+        
         .stat-card{ background:#3a3a3a; border-left:5px solid #e94560; border-radius:10px; box-shadow:0 4px 6px rgba(0,0,0,.4); padding:20px; margin-bottom:20px; }
         .stat-value{ color:#e94560; font-size:2rem; font-weight:bold; }
         .stat-label{ font-size:.8rem; text-transform:uppercase; letter-spacing:1px; }
@@ -38,34 +44,46 @@
         .filter-btn.active{ background:#e94560; border-color:#e94560; color:#fff; }
         .filter-btn:hover:not(.active){ border-color:#e94560; color:#fff; }
         .action-buttons { gap: 10px; margin-top: 15px; }
-            /* ... ваши остальные стили ... */
-        .action-buttons { 
-            gap: 10px; 
-            margin-top: 15px; 
-        }
 
-        /* --- ВСТАВЬТЕ КОД АНИМАЦИИ ЗДЕСЬ --- */
+        /* Анимация логотипа */
         @keyframes glow {
             0% { text-shadow: 0 0 5px #e94560, 0 0 10px #e94560; }
             50% { text-shadow: 0 0 20px #e94560, 0 0 30px #e94560; }
             100% { text-shadow: 0 0 5px #e94560, 0 0 10px #e94560; }
         }
+        .navbar-brand { animation: glow 2s infinite alternate; }
 
-        .navbar-brand {
-            animation: glow 2s infinite alternate;
-        }
-    </style> <!-- ВОТ ЗДЕСЬ КОНЕЦ БЛОКА СТИЛЕЙ --></style>
+        /* Плавная прокрутка */
+        html { scroll-behavior: smooth; }
+        
+        /* Отступ для скролла, чтобы панель не перекрывала заголовок */
+        #scrimsSection { scroll-margin-top: 80px; }
+    </style>
 </head>
 <body>
 
-<nav class="navbar navbar-expand-lg">
+<nav class="navbar navbar-expand-lg sticky-top">
     <div class="container">
-        <a class="navbar-brand" href="/">lovxfn</a>
-        <span class="text-white d-none d-lg-block">Статистика & турниры</span>
+        <a class="navbar-brand" href="#">lovxfn</a>
+        
+        <!-- Кнопка для мобильных -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <!-- Вкладка Scrims, которая скроллит вниз -->
+                <li class="nav-item">
+                    <a class="nav-link" href="#scrimsSection">Scrims</a>
+                </li>
+            </ul>
+        </div>
     </div>
 </nav>
 
 <main class="container">
+    <!-- Поиск -->
     <section class="search-box text-center">
         <h1 class="mb-4">Проверь свою статистику</h1>
         <form id="searchForm" class="input-group mb-3">
@@ -75,6 +93,7 @@
         <div id="errorMessage" class="error-msg" role="alert" aria-live="polite"></div>
     </section>
 
+    <!-- Результаты -->
     <section id="results" class="row justify-content-center" aria-live="polite" style="display:none;">
         <div class="col-md-8">
             <h2 id="resultPlayerName" class="text-center mb-4"></h2>
@@ -113,21 +132,77 @@
         </div>
     </section>
 
+    <!-- Турниры -->
     <section class="events-section" aria-labelledby="eventsHeading">
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mb-4">
             <h2 id="eventsHeading"><i class="bi bi-trophy-fill text-warning me-2"></i>Расписание турниров</h2>
-            <div class="d-flex flex-wrap justify-content-center">
-                <button class="btn btn-sm filter-btn active" data-region="all">Все</button>
-                <button class="btn btn-sm filter-btn" data-region="EU">Europe</button>
-            </div>
         </div>
         <div class="row" id="tournamentsContainer"></div>
     </section>
+
+    <!-- СКРИМЫ (Новый блок) -->
+    <section class="events-section" id="scrimsSection" aria-labelledby="scrimsHeading">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mb-4">
+            <h2 id="scrimsHeading"><i class="bi bi-crosshair text-danger me-2"></i>Scrims (Практика)</h2>
+        </div>
+        <div class="row" id="scrimsContainer">
+            
+            <!-- Скрим 1: Noble Practice -->
+            <div class="col-md-6 col-lg-4 mb-4">
+                <article class="event-card">
+                    <img src="scrim1.jpg" alt="Noble Practice" class="event-img" loading="lazy">
+                    <div class="event-body">
+                        <h3 class="event-title">Noble Practice</h3>
+                        <p class="small mb-2 text-secondary">Тренировочные лобби для про-игроков</p>
+                        <hr class="border-secondary opacity-25 my-3">
+                        
+                        <div class="event-info-row"><i class="bi bi-people"></i> Trios / Squads</div>
+                        <div class="event-info-row"><i class="bi bi-clock"></i> Каждый день с 19:00 МСК</div>
+                        
+                        <div class="mt-3">
+                            <div class="d-flex action-buttons">
+                                <a href="https://noble.gg" target="_blank" class="btn btn-sm btn-outline-light w-100" style="border-radius:8px;">
+                                    Перейти к Noble <i class="bi bi-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Скрим 2: Poyo Divisions -->
+            <div class="col-md-6 col-lg-4 mb-4">
+                <article class="event-card">
+                    <img src="scrim2.jpg" alt="Poyo Divisions" class="event-img" loading="lazy">
+                    <div class="event-body">
+                        <h3 class="event-title">Poyo Divisions</h3>
+                        <p class="small mb-2 text-secondary">Турнирные дивизионы PoyoCup</p>
+                        <hr class="border-secondary opacity-25 my-3">
+                        
+                        <div class="event-info-row"><i class="bi bi-shield-check"></i> 5 дивизионов (от Open до Prestige)</div>
+                        <div class="event-info-row"><i class="bi bi-trophy"></i> Призовые и квалификации</div>
+                        
+                        <div class="mt-3">
+                            <div class="d-flex action-buttons">
+                                <a href="https://poyocup.com" target="_blank" class="btn btn-sm btn-outline-light w-100" style="border-radius:8px;">
+                                    Перейти к Poyo <i class="bi bi-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+        </div>
+    </section>
 </main>
+
+<!-- Подключаем Bootstrap JS (для меню на телефонах) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
 <script>
 /* ==========================================
-   1. ПОИСК ИГРОКА (ПРЯМОЙ API)
+   1. ПОИСК ИГРОКА
    ========================================== */
 document.getElementById('searchForm').addEventListener('submit', async e => {
     e.preventDefault();
@@ -280,7 +355,6 @@ function render(filter='all'){
         container.insertAdjacentHTML('beforeend', html);
     });
     
-    // Сразу после отрисовки запускаем таймеры
     updateTimers();
 }
 
@@ -302,16 +376,6 @@ function updateTimers(){
     });
 }
 
-// Привязка фильтров
-document.querySelectorAll('.filter-btn').forEach(btn=>{
-    btn.addEventListener('click',()=>{
-        document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
-        btn.classList.add('active');
-        render(btn.dataset.region);
-    });
-});
-
-// Инициализация при загрузке страницы
 window.addEventListener('load', () => {
     render('all');
     setInterval(updateTimers, 1000);
