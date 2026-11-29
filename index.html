@@ -13,26 +13,27 @@
         :root {
             --primary: #e94560;
             --primary-hover: #c62a44;
-            --bg-dark: #141416;
-            --bg-card: rgba(35, 35, 40, 0.85);
-            --text-main: #ffffff;
-            --text-muted: #a0a0a5;
-            --blue-neon: #3b82f6;
+            --bg-light: #f4f4f9;        /* Светлый фон */
+            --bg-card: #ffffff;         /* Белые карточки */
+            --text-main: #1a1a1a;       /* Темный текст */
+            --text-muted: #666666;      /* Серый текст */
+            --blue-neon: #2563eb;       /* Синий акцент */
         }
 
         body {
-            background-color: var(--bg-dark);
-            background-image: radial-gradient(circle at top right, rgba(233, 69, 96, 0.05), transparent 40%),
-                              radial-gradient(circle at bottom left, rgba(59, 130, 246, 0.05), transparent 40%);
+            background-color: var(--bg-light);
+            background-image: radial-gradient(circle at top right, rgba(233, 69, 96, 0.08), transparent 40%),
+                              radial-gradient(circle at bottom left, rgba(37, 99, 235, 0.08), transparent 40%);
             color: var(--text-main);
             font-family: 'Montserrat', sans-serif;
             min-height: 100vh;
         }
 
+        /* --- ШАПКА --- */
         .navbar {
             background: linear-gradient(90deg, #1e3a8a 0%, #0f172a 100%) !important;
             border-bottom: 2px solid var(--blue-neon);
-            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3);
+            box-shadow: 0 4px 20px rgba(37, 99, 235, 0.3);
             padding: 15px 0;
         }
         .navbar-brand {
@@ -51,22 +52,25 @@
         }
         .nav-link:hover { color: #fff !important; text-shadow: 0 0 10px var(--blue-neon); }
 
+        /* --- ПОИСК --- */
         .search-box { max-width: 700px; margin: 60px auto; }
         .form-control {
-            background: rgba(20, 20, 25, 0.8);
-            border: 2px solid #333;
-            color: #fff;
+            background: #ffffff;
+            border: 2px solid #ddd;
+            color: var(--text-main);
             border-radius: 12px 0 0 12px;
             padding: 15px 25px;
             font-size: 1.1rem;
             transition: 0.3s;
         }
         .form-control:focus {
-            background: rgba(20, 20, 25, 0.95);
+            background: #ffffff;
             border-color: var(--primary);
-            box-shadow: 0 0 15px rgba(233, 69, 96, 0.3);
-            color: #fff;
+            box-shadow: 0 0 15px rgba(233, 69, 96, 0.2);
+            color: var(--text-main);
         }
+        .form-control::placeholder { color: #999; }
+        
         .btn-custom {
             background: var(--primary);
             border: none;
@@ -79,35 +83,37 @@
         }
         .btn-custom:hover, .btn-custom:disabled {
             background: var(--primary-hover);
-            box-shadow: 0 0 20px rgba(233, 69, 96, 0.5);
+            box-shadow: 0 0 20px rgba(233, 69, 96, 0.4);
             color: white;
         }
 
+        /* --- СТАТИСТИКА --- */
         #results {
-            background: rgba(30, 30, 35, 0.6);
-            backdrop-filter: blur(10px);
+            background: #ffffff;
             border-radius: 20px;
-            border: 1px solid rgba(255,255,255,0.05);
+            border: 1px solid #eee;
             padding: 40px 20px;
             margin-bottom: 50px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
         }
         .stat-card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
             border-radius: 16px;
             padding: 25px 15px;
             transition: 0.3s;
             text-align: center;
         }
         .stat-card:hover {
-            background: rgba(255, 255, 255, 0.06);
+            background: #ffffff;
             transform: translateY(-5px);
             border-color: var(--primary);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
         }
         .stat-value { color: var(--primary); font-size: 2.5rem; font-weight: 800; line-height: 1; }
         .stat-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); margin-top: 10px; font-weight: 600; }
 
+        /* --- СЕКЦИИ --- */
         .events-section { margin: 80px 0; }
         .events-section h2 {
             font-weight: 800;
@@ -117,23 +123,25 @@
             margin-bottom: 30px;
             border-left: 5px solid var(--primary);
             padding-left: 15px;
+            color: var(--text-main);
         }
         
+        /* --- КАРТОЧКИ СОБЫТИЙ --- */
         .event-card {
             background: var(--bg-card);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            border: 1px solid #e9ecef;
             border-radius: 16px;
             overflow: hidden;
             display: flex;
             flex-direction: column;
             height: 100%;
             transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s, border-color 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
         }
         .event-card:hover {
             transform: translateY(-8px) scale(1.02);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.6), 0 0 20px rgba(233, 69, 96, 0.2);
-            border-color: rgba(233, 69, 96, 0.5);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1), 0 0 20px rgba(233, 69, 96, 0.1);
+            border-color: rgba(233, 69, 96, 0.4);
         }
         
         .event-img {
@@ -147,23 +155,25 @@
         }
         
         .event-body { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; }
-        .event-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; line-height: 1.4; }
-        .event-info-row { display: flex; align-items: center; font-size: 0.9rem; color: #ccc; margin-bottom: 8px; font-weight: 500;}
+        .event-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; line-height: 1.4; color: var(--text-main); }
+        
+        .event-info-row { display: flex; align-items: center; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 8px; font-weight: 500;}
         .event-info-row i { color: var(--primary); margin-right: 10px; font-size: 1.1rem; }
 
+        /* --- ТАЙМЕР --- */
         .timer-box {
-            background: rgba(233, 69, 96, 0.1);
-            border: 1px solid rgba(233, 69, 96, 0.3);
+            background: #fff5f6;
+            border: 1px solid #ffccd2;
             border-radius: 10px;
             padding: 12px;
             margin-top: auto;
             margin-bottom: 15px;
             text-align: center;
-            box-shadow: inset 0 0 10px rgba(233, 69, 96, 0.1);
         }
         .timer-label { font-size: 0.7rem; text-transform: uppercase; color: var(--primary); font-weight: 700; letter-spacing: 1px; }
-        .timer-value { font-family: monospace; font-size: 1.3rem; font-weight: bold; color: #fff; text-shadow: 0 0 10px rgba(233,69,96,0.5); }
+        .timer-value { font-family: monospace; font-size: 1.3rem; font-weight: bold; color: var(--text-main); }
 
+        /* --- БЕЙДЖИ --- */
         .badge-status {
             display: inline-block;
             padding: 6px 12px;
@@ -173,8 +183,9 @@
             text-transform: uppercase;
             letter-spacing: 1px;
         }
-        .status-soon { background: rgba(255, 214, 10, 0.15); color: #ffd60a; border: 1px solid rgba(255, 214, 10, 0.3); }
+        .status-soon { background: #fff9db; color: #f59f00; border: 1px solid #ffe066; }
 
+        /* --- КНОПКИ --- */
         .action-buttons { display: flex; gap: 10px; margin-top: 15px; }
         .btn-action {
             flex-grow: 1;
@@ -188,8 +199,8 @@
         }
         .btn-action-primary { background: var(--primary); color: #fff; border: 1px solid var(--primary); }
         .btn-action-primary:hover { background: var(--primary-hover); color: #fff; box-shadow: 0 0 15px rgba(233,69,96,0.4); }
-        .btn-action-outline { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.3); }
-        .btn-action-outline:hover { background: rgba(255,255,255,0.1); border-color: #fff; color: #fff; }
+        .btn-action-outline { background: transparent; color: var(--text-main); border: 1px solid #ced4da; }
+        .btn-action-outline:hover { background: #f1f3f5; border-color: #adb5bd; color: var(--text-main); }
 
         @keyframes glow {
             0% { text-shadow: 0 0 10px rgba(59, 130, 246, 0.5), 0 0 20px rgba(59, 130, 246, 0.3); }
@@ -198,6 +209,8 @@
 
         html { scroll-behavior: smooth; }
         #scrimsSection { scroll-margin-top: 100px; }
+        
+        .text-muted { color: var(--text-muted) !important; }
     </style>
 </head>
 <body>
@@ -223,8 +236,8 @@
 
 <main class="container">
     <section class="search-box text-center">
-        <h1 class="mb-4" style="font-weight: 800; letter-spacing: 1px;">Проверь свою статистику</h1>
-        <form id="searchForm" class="input-group mb-3 shadow-lg">
+        <h1 class="mb-4" style="font-weight: 800; letter-spacing: 1px; color: var(--text-main);">Проверь свою статистику</h1>
+        <form id="searchForm" class="input-group mb-3 shadow-sm">
             <input type="text" id="playerName" class="form-control" placeholder="Введите Epic Games Name..." aria-label="Имя игрока">
             <button id="searchButton" class="btn btn-custom" type="submit">Поиск</button>
         </form>
@@ -281,7 +294,7 @@
             <div class="col-md-6 col-lg-4">
                 <article class="event-card">
                     <div style="overflow: hidden;">
-                        <img src="scrim1.png" alt="Noble Practice" class="event-img" onerror="this.src='scrim1.jpg'; this.onerror=null;">
+                        <img src="scrim1.png" alt="Noble Practice" class="event-img">
                     </div>
                     <div class="event-body">
                         <h3 class="event-title">Noble Practice</h3>
@@ -302,7 +315,6 @@
             <div class="col-md-6 col-lg-4">
                 <article class="event-card">
                     <div style="overflow: hidden;">
-                        <!-- Тут тоже добавлена подстраховка на .png -->
                         <img src="scrim2.jpg" alt="Poyo Divisions" class="event-img">
                     </div>
                     <div class="event-body">
@@ -382,7 +394,7 @@ function render(){
             <div class="col-md-6 col-lg-3">
                 <article class="event-card">
                     <div style="overflow: hidden;">
-                        <img src="${t.image}" alt="${t.title}" class="event-img" loading="lazy" onerror="this.src='https://placehold.co/600x400/222/fff?text=No+Image'">
+                        <img src="${t.image}" alt="${t.title}" class="event-img" loading="lazy" onerror="this.src='https://placehold.co/600x400/f8f9fa/333?text=No+Image'">
                     </div>
                     <div class="p-3 pb-0 d-flex justify-content-between align-items-center">
                         <span class="badge-status status-soon">Скоро</span>
