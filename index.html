@@ -31,7 +31,7 @@
 
         /* --- ЧЕРНАЯ ПАНЕЛЬ СВЕРХУ --- */
         .navbar {
-            background: #141416 !important; /* Темный фон */
+            background: #141416 !important;
             border-bottom: 2px solid var(--blue-neon);
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
             padding: 15px 0;
@@ -39,13 +39,13 @@
         .navbar-brand {
             font-size: 2rem;
             font-weight: 800;
-            color: var(--primary) !important; /* Красный логотип */
+            color: var(--primary) !important;
             letter-spacing: 2px;
             text-transform: uppercase;
             animation: glow 2.5s infinite alternate;
         }
         .nav-link {
-            color: #e2e8f0 !important; /* Светлые ссылки */
+            color: #e2e8f0 !important;
             font-weight: 600;
             transition: 0.3s;
             position: relative;
@@ -261,7 +261,11 @@
         }
 
         html { scroll-behavior: smooth; }
-        #scrimsSection { scroll-margin-top: 100px; }
+        
+        /* Стили для калькулятора и рулетки */
+        .tool-card { background: rgba(30,30,35,0.6); border-radius: 16px; border: 1px solid rgba(255,255,255,0.05); padding: 20px; height: 100%; }
+        .tool-input { background: rgba(0,0,0,0.3); border: 1px solid #555; color: #fff; border-radius: 8px; padding: 10px; width: 100%; }
+        .tool-result { font-size: 2rem; font-weight: bold; color: var(--blue-neon); text-align: center; margin-top: 15px; }
     </style>
 </head>
 <body>
@@ -274,18 +278,17 @@
         </button>
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav ms-auto">
-                <li class="nav-item">
-                    <a class="nav-link" href="#tournamentsSection">Турниры</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#scrimsSection">Scrims</a>
-                </li>
+                <li class="nav-item"><a class="nav-link" href="#tournamentsSection">Турниры</a></li>
+                <li class="nav-item"><a class="nav-link" href="#scrimsSection">Scrims</a></li>
+                <li class="nav-item"><a class="nav-link" href="#toolsSection">Скрим-тулзы</a></li>
+                <li class="nav-item"><a class="nav-link" href="#trainingSection">Тренировка</a></li>
             </ul>
         </div>
     </div>
 </nav>
 
 <main class="container">
+    <!-- Поиск -->
     <section class="search-box text-center">
         <h1 class="mb-4" style="font-weight: 800; letter-spacing: 1px;">Проверь свою статистику</h1>
         <form id="searchForm" class="input-group mb-3 shadow-lg">
@@ -295,34 +298,15 @@
         <div id="errorMessage" class="text-center mt-3" style="color: var(--primary); font-weight: 600;" role="alert"></div>
     </section>
 
+    <!-- Результаты -->
     <section id="results" class="row justify-content-center" aria-live="polite" style="display:none;">
         <div class="col-md-10">
             <h2 id="resultPlayerName" class="text-center mb-5" style="font-weight: 800; color: var(--blue-neon);"></h2>
             <div class="row g-4">
-                <div class="col-6 col-md-4">
-                    <div class="stat-card">
-                        <div class="stat-value" id="statWins">0</div>
-                        <div class="stat-label">Победы</div>
-                    </div>
-                </div>
-                <div class="col-6 col-md-4">
-                    <div class="stat-card">
-                        <div class="stat-value" id="statKills">0</div>
-                        <div class="stat-label">Убийства</div>
-                    </div>
-                </div>
-                <div class="col-6 col-md-4">
-                    <div class="stat-card">
-                        <div class="stat-value" id="statKD">0.0</div>
-                        <div class="stat-label">K/D</div>
-                    </div>
-                </div>
-                <div class="col-6 col-md-4">
-                    <div class="stat-card">
-                        <div class="stat-value" id="statMatches">0</div>
-                        <div class="stat-label">Матчи</div>
-                    </div>
-                </div>
+                <div class="col-6 col-md-4"><div class="stat-card"><div class="stat-value" id="statWins">0</div><div class="stat-label">Победы</div></div></div>
+                <div class="col-6 col-md-4"><div class="stat-card"><div class="stat-value" id="statKills">0</div><div class="stat-label">Убийства</div></div></div>
+                <div class="col-6 col-md-4"><div class="stat-card"><div class="stat-value" id="statKD">0.0</div><div class="stat-label">K/D</div></div></div>
+                <div class="col-6 col-md-4"><div class="stat-card"><div class="stat-value" id="statMatches">0</div><div class="stat-label">Матчи</div></div></div>
                 <div class="col-12 col-md-4">
                     <div class="stat-card" style="border-color: var(--blue-neon);">
                         <div class="stat-value" style="color: var(--blue-neon);" id="statWinRate">0%</div>
@@ -333,12 +317,101 @@
         </div>
     </section>
 
-    <!-- ТРЕНИРОВОЧНЫЙ ЦЕНТР -->
+    <!-- Турниры -->
+    <section class="events-section" id="tournamentsSection">
+        <h2><i class="bi bi-trophy-fill text-warning me-2"></i>Расписание турниров</h2>
+        
+        <div class="tournament-tools" id="tournamentFilters" aria-label="Фильтры турниров">
+            <button class="filter-chip active" type="button" data-filter="all">Все турниры</button>
+            <button class="filter-chip" type="button" data-filter="br">Battle Royale</button>
+            <button class="filter-chip" type="button" data-filter="zb">Zero Build</button>
+            <button class="filter-chip" type="button" data-filter="favorites"><i class="bi bi-star-fill me-1"></i>Избранное</button>
+        </div>
+
+        <div class="row g-4" id="tournamentsContainer"></div>
+    </section>
+
+    <!-- Скримы -->
+    <section class="events-section" id="scrimsSection">
+        <h2><i class="bi bi-crosshair text-danger me-2"></i>Scrims (Практика)</h2>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <article class="event-card">
+                    <div style="overflow: hidden;"><img src="scrim1.png" alt="Noble Practice" class="event-img"></div>
+                    <div class="event-body">
+                        <h3 class="event-title">Noble Practice</h3>
+                        <p class="text-muted mb-3" style="font-size: 0.9rem;">Тренировочные лобби для про-игроков</p>
+                        <div class="event-info-row"><i class="bi bi-people-fill"></i> Trios / Squads</div>
+                        <div class="event-info-row"><i class="bi bi-clock-fill"></i> Каждый день с 19:00 МСК</div>
+                        <div class="action-buttons mt-auto">
+                            <a href="https://noble.gg" target="_blank" class="btn-action btn-action-outline">Перейти к Noble <i class="bi bi-arrow-right ms-1"></i></a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <article class="event-card">
+                    <div style="overflow: hidden;"><img src="scrim2.jpg" alt="Poyo Divisions" class="event-img"></div>
+                    <div class="event-body">
+                        <h3 class="event-title">Poyo Divisions</h3>
+                        <p class="text-muted mb-3" style="font-size: 0.9rem;">Турнирные дивизионы PoyoCup</p>
+                        <div class="event-info-row"><i class="bi bi-shield-check"></i> 5 дивизионов (Open до Prestige)</div>
+                        <div class="event-info-row"><i class="bi bi-gem"></i> Призовые и квалификации</div>
+                        <div class="action-buttons mt-auto">
+                            <a href="https://poyocup.com" target="_blank" class="btn-action btn-action-outline">Перейти к Poyo <i class="bi bi-arrow-right ms-1"></i></a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- НОВЫЕ ИНСТРУМЕНТЫ -->
+    <section class="events-section" id="toolsSection">
+        <h2><i class="bi bi-tools text-info me-2"></i>Скрим-тулзы <span class="badge bg-info text-dark ms-2" style="font-size: 0.6rem; vertical-align: middle;">NEW</span></h2>
+        <div class="row g-4">
+            
+            <!-- Калькулятор очков -->
+            <div class="col-lg-7">
+                <div class="tool-card">
+                    <h3 class="event-title mb-3">Калькулятор очков</h3>
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <label class="text-muted small mb-1">Убийства</label>
+                            <input type="number" id="calcKills" class="tool-input" value="0" min="0">
+                        </div>
+                        <div class="col-6">
+                            <label class="text-muted small mb-1">Место (1-25)</label>
+                            <input type="number" id="calcPlace" class="tool-input" value="1" min="1" max="25">
+                        </div>
+                    </div>
+                    <div class="tool-result" id="calcResult">0 очков</div>
+                </div>
+            </div>
+
+            <!-- Рулетка дропа -->
+            <div class="col-lg-5">
+                <div class="tool-card d-flex flex-column text-center">
+                    <h3 class="event-title mb-3">Рулетка дропа</h3>
+                    <p class="text-muted small">Не знаешь, куда прыгать? Доверься судьбе!</p>
+                    <div class="my-auto py-4">
+                        <div id="rouletteResult" class="stat-value" style="font-size: 2rem; color: #ffd60a; transition: 0.3s;">Нажми кнопку</div>
+                    </div>
+                    <button id="spinButton" class="btn-action btn-action-primary w-100 mt-2">
+                        <i class="bi bi-shuffle me-1"></i> Крутить рулетку
+                    </button>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Тренировочный центр -->
     <section class="training-panel" id="trainingSection">
         <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
             <div>
                 <h2><i class="bi bi-lightning-charge-fill text-warning me-2"></i>Тренировочный центр</h2>
-                <p class="training-subtitle">Подготовься к турниру или скриму. Отмечай выполненные задачи — прогресс сохранится на этом устройстве.</p>
+                <p class="training-subtitle">Подготовься к турниру или скриму. Отмечай выполненные задачи — прогресс сохранится.</p>
             </div>
             <span class="badge-status status-soon">PLAY SMART</span>
         </div>
@@ -363,71 +436,8 @@
                 </button>
                 <div class="warmup-result" id="warmupResult" aria-live="polite">
                     <strong>Твоя следующая тренировка</strong>
-                    <p class="text-muted mb-0 mt-2">Например: 5 минут трекинга, затем 5 минут контроля отдачи и 3 реалистичных файта.</p>
+                    <p class="text-muted mb-0 mt-2">Например: 5 минут трекинга, затем 5 минут контроля отдачи.</p>
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ТУРНИРЫ -->
-    <section class="events-section" id="tournamentsSection">
-        <h2><i class="bi bi-trophy-fill text-warning me-2"></i>Расписание турниров</h2>
-        
-        <!-- Фильтры -->
-        <div class="tournament-tools" id="tournamentFilters" aria-label="Фильтры турниров">
-            <button class="filter-chip active" type="button" data-filter="all">Все турниры</button>
-            <button class="filter-chip" type="button" data-filter="br">Battle Royale</button>
-            <button class="filter-chip" type="button" data-filter="zb">Zero Build</button>
-            <button class="filter-chip" type="button" data-filter="favorites"><i class="bi bi-star-fill me-1"></i>Избранное</button>
-        </div>
-
-        <div class="row g-4" id="tournamentsContainer"></div>
-    </section>
-
-    <!-- СКРИМЫ -->
-    <section class="events-section" id="scrimsSection">
-        <h2><i class="bi bi-crosshair text-danger me-2"></i>Scrims (Практика)</h2>
-        <div class="row g-4">
-            <!-- Скрим 1 -->
-            <div class="col-md-6 col-lg-4">
-                <article class="event-card">
-                    <div style="overflow: hidden;">
-                        <img src="scrim1.png" alt="Noble Practice" class="event-img">
-                    </div>
-                    <div class="event-body">
-                        <h3 class="event-title">Noble Practice</h3>
-                        <p class="text-muted mb-3" style="font-size: 0.9rem;">Тренировочные лобби для про-игроков</p>
-                        <div class="event-info-row"><i class="bi bi-people-fill"></i> Trios / Squads</div>
-                        <div class="event-info-row"><i class="bi bi-clock-fill"></i> Каждый день с 19:00 МСК</div>
-                        
-                        <div class="action-buttons mt-auto">
-                            <a href="https://noble.gg" target="_blank" class="btn-action btn-action-outline">
-                                Перейти к Noble <i class="bi bi-arrow-right ms-1"></i>
-                            </a>
-                        </div>
-                    </div>
-                </article>
-            </div>
-
-            <!-- Скрим 2 -->
-            <div class="col-md-6 col-lg-4">
-                <article class="event-card">
-                    <div style="overflow: hidden;">
-                        <img src="scrim2.jpg" alt="Poyo Divisions" class="event-img">
-                    </div>
-                    <div class="event-body">
-                        <h3 class="event-title">Poyo Divisions</h3>
-                        <p class="text-muted mb-3" style="font-size: 0.9rem;">Турнирные дивизионы PoyoCup</p>
-                        <div class="event-info-row"><i class="bi bi-shield-check"></i> 5 дивизионов (Open до Prestige)</div>
-                        <div class="event-info-row"><i class="bi bi-gem"></i> Призовые и квалификации</div>
-                        
-                        <div class="action-buttons mt-auto">
-                            <a href="https://poyocup.com" target="_blank" class="btn-action btn-action-outline">
-                                Перейти к Poyo <i class="bi bi-arrow-right ms-1"></i>
-                            </a>
-                        </div>
-                    </div>
-                </article>
             </div>
         </div>
     </section>
@@ -436,6 +446,7 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
 <script>
+// --- ПОИСК ---
 document.getElementById('searchForm').addEventListener('submit', async e => {
     e.preventDefault();
     const playerInput = document.getElementById('playerName');
@@ -469,6 +480,7 @@ document.getElementById('searchForm').addEventListener('submit', async e => {
     }
 });
 
+// --- ТУРНИРЫ ---
 const tournaments = [
     { id:1, title:'Arenas Fight Night', region:'EU', format:'Duos Reload Ranked Cup', start:new Date('2026-11-30T21:00:00'), link:'https://fortnitetracker.com/events/epicgames_S43_ArenaFightNight_BR', description:'Режим: Battle Royale', image:'event1.jpg' },
     { id:2, title:'Duos Reload Ranked Cup Zero Build', region:'EU', format:'Duos Reload', start:new Date('2026-11-30T21:00:00'), link:'https://fortnitetracker.com/events/epicgames_S43_RankedCupReloadDuos_ZB_EU', description:'Режим: Zero Build', image:'event2.jpg' },
@@ -478,7 +490,7 @@ const tournaments = [
 
 function formatDate(d){ return d.toLocaleDateString('ru-RU',{day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}); }
 
-function render(){
+function renderTournaments(){
     const container = document.getElementById('tournamentsContainer');
     container.innerHTML='';
     tournaments.forEach(t=>{
@@ -499,7 +511,7 @@ function render(){
                         <span class="badge-status status-soon">Скоро</span>
                         <div class="d-flex align-items-center gap-2">
                             <span class="text-muted small"><i class="bi bi-globe-europe-africa me-1"></i> ${t.region}</span>
-                            <button class="favorite-btn" type="button" data-favorite="${t.id}" aria-label="Добавить в избранное"><i class="bi bi-star"></i></button>
+                            <button class="favorite-btn" type="button" data-favorite="${t.id}"><i class="bi bi-star"></i></button>
                         </div>
                     </div>
                     <div class="event-body">
@@ -509,12 +521,8 @@ function render(){
                         <div class="event-info-row"><i class="bi bi-calendar-event"></i> ${formatDate(t.start)}</div>
                         ${timerHtml}
                         <div class="action-buttons">
-                            <a href="${t.link}" target="_blank" class="btn-action btn-action-outline">
-                                <i class="bi bi-table me-1"></i> Таблица
-                            </a>
-                            <a href="${t.link}" target="_blank" class="btn-action btn-action-primary">
-                                Детали <i class="bi bi-arrow-right ms-1"></i>
-                            </a>
+                            <a href="${t.link}" target="_blank" class="btn-action btn-action-outline"><i class="bi bi-table me-1"></i> Таблица</a>
+                            <a href="${t.link}" target="_blank" class="btn-action btn-action-primary">Детали <i class="bi bi-arrow-right ms-1"></i></a>
                         </div>
                     </div>
                 </article>
@@ -522,7 +530,7 @@ function render(){
         container.insertAdjacentHTML('beforeend', html);
     });
     updateTimers();
-    setupTournamentFilters(); // Перезапускаем фильтры для новых карточек
+    setupTournamentFilters();
 }
 
 function updateTimers(){
@@ -542,15 +550,81 @@ function updateTimers(){
     });
 }
 
-/* ==========================================
-   ТРЕНИРОВОЧНЫЙ ЦЕНТР И ФИЛЬТРЫ
-   ========================================== */
+// --- ФИЛЬТРЫ ТУРНИРОВ ---
+function setupTournamentFilters() {
+    const favorites = new Set(JSON.parse(localStorage.getItem('lovxfnFavorites') || '[]').map(String));
+    let activeFilter = 'all';
+
+    function applyFilter() {
+        const cards = [...document.querySelectorAll('.tournament-item')];
+        let visible = 0;
+        cards.forEach(card => {
+            const show = activeFilter === 'all'
+                || (activeFilter === 'favorites' && favorites.has(card.dataset.id))
+                || card.dataset.mode === activeFilter;
+            card.classList.toggle('d-none', !show);
+            if (show) visible++;
+        });
+        let empty = document.getElementById('emptyTournaments');
+        if (!visible) {
+            if (!empty) {
+                empty = document.createElement('div');
+                empty.id = 'emptyTournaments';
+                empty.className = 'col-12 empty-events mt-4';
+                empty.textContent = 'Пока здесь нет турниров. Добавь турнир в избранное или выбери другой фильтр.';
+                document.getElementById('tournamentsContainer').appendChild(empty);
+            }
+        } else if (empty) empty.remove();
+    }
+
+    const filtersContainer = document.getElementById('tournamentFilters');
+    // Клонируем, чтобы сбросить старые слушатели
+    const newFiltersContainer = filtersContainer.cloneNode(true);
+    filtersContainer.parentNode.replaceChild(newFiltersContainer, filtersContainer);
+
+    newFiltersContainer.querySelectorAll('[data-filter]').forEach(button => {
+        // Восстанавливаем активный класс
+        button.classList.toggle('active', button.dataset.filter === activeFilter);
+        
+        button.addEventListener('click', () => {
+            activeFilter = button.dataset.filter;
+            newFiltersContainer.querySelectorAll('[data-filter]').forEach(item =>
+                item.classList.toggle('active', item === button)
+            );
+            applyFilter();
+        });
+    });
+
+    document.querySelectorAll('[data-favorite]').forEach(button => {
+        const id = button.dataset.favorite;
+        const paint = () => {
+            const selected = favorites.has(id);
+            button.classList.toggle('active', selected);
+            button.innerHTML = selected ? '<i class="bi bi-star-fill"></i>' : '<i class="bi bi-star"></i>';
+        };
+        paint();
+        
+        const newBtn = button.cloneNode(true);
+        button.parentNode.replaceChild(newBtn, button);
+        
+        newBtn.addEventListener('click', () => {
+            if (favorites.has(id)) favorites.delete(id);
+            else favorites.add(id);
+            localStorage.setItem('lovxfnFavorites', JSON.stringify([...favorites]));
+            paint();
+            applyFilter();
+        });
+    });
+    applyFilter();
+}
+
+// --- ТРЕНИРОВОЧНЫЙ ЦЕНТР ---
 const warmupIdeas = [
     { title: 'Механика и редактура', text: '5 минут свободной стройки, 5 минут редактуры под таймер и 3 минуты быстрых правок без ошибок.' },
     { title: 'Аим и трекинг', text: '5 минут отслеживания цели, 5 минут дробовика по движущимся целям и 3 минуты контроля дистанции.' },
     { title: 'Реалистик-файты', text: 'Сыграй 5 реалистиков. После каждого раунда назови одну ошибку и одну удачную ситуацию.' },
     { title: 'Эндгейм', text: 'Потренируй ротации: играй от зоны, экономь материалы и заранее выбирай безопасный путь.' },
-    { title: 'Командная коммуникация', text: 'Проведи 10 минут дуо/трио-практики: короткие коллы, фокус одной цели и заранее распределённые роли.' }
+    { title: 'Коммуникация', text: 'Проведи 10 минут дуо/трио-практики: короткие коллы, фокус одной цели и заранее распределённые роли.' }
 ];
 
 function setupTrainingHub() {
@@ -580,80 +654,76 @@ function setupTrainingHub() {
 
     document.getElementById('warmupButton').addEventListener('click', () => {
         const idea = warmupIdeas[Math.floor(Math.random() * warmupIdeas.length)];
-        document.getElementById('warmupResult').innerHTML =
-            `<strong>${idea.title}</strong><p class="mb-0 mt-2">${idea.text}</p>`;
+        document.getElementById('warmupResult').innerHTML = `<strong>${idea.title}</strong><p class="mb-0 mt-2">${idea.text}</p>`;
     });
 }
 
-function setupTournamentFilters() {
-    const favorites = new Set(JSON.parse(localStorage.getItem('lovxfnFavorites') || '[]').map(String));
-    let activeFilter = 'all';
+// --- СКРИМ-ТУЛЗЫ (Калькулятор и Рулетка) ---
+function setupTools() {
+    // 1. Калькулятор
+    const calcKills = document.getElementById('calcKills');
+    const calcPlace = document.getElementById('calcPlace');
+    const calcResult = document.getElementById('calcResult');
 
-    function applyFilter() {
-        const cards = [...document.querySelectorAll('.tournament-item')];
-        let visible = 0;
-        cards.forEach(card => {
-            const show = activeFilter === 'all'
-                || (activeFilter === 'favorites' && favorites.has(card.dataset.id))
-                || card.dataset.mode === activeFilter;
-            card.classList.toggle('d-none', !show);
-            if (show) visible++;
-        });
-        let empty = document.getElementById('emptyTournaments');
-        if (!visible) {
-            if (!empty) {
-                empty = document.createElement('div');
-                empty.id = 'emptyTournaments';
-                empty.className = 'col-12 empty-events';
-                empty.textContent = 'Пока здесь нет турниров. Добавь турнир в избранное или выбери другой фильтр.';
-                document.getElementById('tournamentsContainer').appendChild(empty);
-            }
-        } else if (empty) empty.remove();
+    function calculatePoints() {
+        const kills = parseInt(calcKills.value) || 0;
+        let place = parseInt(calcPlace.value) || 25;
+        if (place < 1) place = 1;
+        if (place > 25) place = 25;
+        calcPlace.value = place; // Корректируем ввод
+
+        // Формула: 1 килл = 1 очко. 1 место = 10 очков, 25 место = 1 очко.
+        let placementPoints = 0;
+        if (place === 1) placementPoints = 10;
+        else if (place === 2) placementPoints = 8;
+        else if (place === 3) placementPoints = 6;
+        else if (place <= 5) placementPoints = 4;
+        else if (place <= 10) placementPoints = 2;
+        else if (place <= 15) placementPoints = 1;
+        else placementPoints = 0;
+
+        const total = kills + placementPoints;
+        calcResult.textContent = `${total} очков`;
     }
 
-    // Удаляем старые обработчики, чтобы не было дублей
-    const filtersContainer = document.getElementById('tournamentFilters');
-    const newFiltersContainer = filtersContainer.cloneNode(true);
-    filtersContainer.parentNode.replaceChild(newFiltersContainer, filtersContainer);
+    calcKills.addEventListener('input', calculatePoints);
+    calcPlace.addEventListener('input', calculatePoints);
+    calculatePoints();
 
-    newFiltersContainer.querySelectorAll('[data-filter]').forEach(button => {
-        button.addEventListener('click', () => {
-            activeFilter = button.dataset.filter;
-            newFiltersContainer.querySelectorAll('[data-filter]').forEach(item =>
-                item.classList.toggle('active', item === button)
-            );
-            applyFilter();
-        });
-    });
+    // 2. Рулетка
+    const locations = [
+        'Тилтед Тауэрс', 'Сэнди Спрингс', 'Плезант Парк', 'Ретейл Роу', 
+        'Лути Лейк', 'Слэппи Шорс', 'Кэтти Корнер', 'Лейзи Лейк',
+        'Гризи Гроув', 'Мисти Медоуз', 'Стил Фарм', 'Холли Хеджес'
+    ];
+    const spinBtn = document.getElementById('spinButton');
+    const rouletteResult = document.getElementById('rouletteResult');
 
-    document.querySelectorAll('[data-favorite]').forEach(button => {
-        const id = button.dataset.favorite;
-        const paint = () => {
-            const selected = favorites.has(id);
-            button.classList.toggle('active', selected);
-            button.innerHTML = selected ? '<i class="bi bi-star-fill"></i>' : '<i class="bi bi-star"></i>';
-            button.setAttribute('aria-label', selected ? 'Убрать из избранного' : 'Добавить в избранное');
-        };
-        paint();
+    spinBtn.addEventListener('click', () => {
+        let spins = 0;
+        const maxSpins = 15;
         
-        // Удаляем старый обработчик, если он был
-        const newBtn = button.cloneNode(true);
-        button.parentNode.replaceChild(newBtn, button);
-        
-        newBtn.addEventListener('click', () => {
-            if (favorites.has(id)) favorites.delete(id);
-            else favorites.add(id);
-            localStorage.setItem('lovxfnFavorites', JSON.stringify([...favorites]));
-            paint();
-            applyFilter();
-        });
+        rouletteResult.style.color = '#fff';
+        rouletteResult.style.opacity = '0.5';
+
+        const interval = setInterval(() => {
+            rouletteResult.textContent = locations[Math.floor(Math.random() * locations.length)];
+            spins++;
+            
+            if (spins >= maxSpins) {
+                clearInterval(interval);
+                rouletteResult.style.color = '#ffd60a'; // Желтый приз
+                rouletteResult.style.opacity = '1';
+            }
+        }, 100);
     });
-    applyFilter();
 }
 
+// --- ИНИЦИАЛИЗАЦИЯ ---
 window.addEventListener('load', () => {
-    render();
+    renderTournaments();
     setupTrainingHub();
+    setupTools();
     setInterval(updateTimers, 1000);
 });
 </script>
