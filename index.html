@@ -5,13 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>lovxfn – Трекер Fortnite & Турниры</title>
 
-    <!-- Подключаем шрифт и иконки -->
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
 
     <style>
-        /* --- ОБЩИЕ НАСТРОЙКИ --- */
         :root {
             --primary: #e94560;
             --primary-hover: #c62a44;
@@ -24,7 +22,6 @@
 
         body {
             background-color: var(--bg-dark);
-            /* Легкий фоновый градиент для глубины */
             background-image: radial-gradient(circle at top right, rgba(233, 69, 96, 0.05), transparent 40%),
                               radial-gradient(circle at bottom left, rgba(59, 130, 246, 0.05), transparent 40%);
             color: var(--text-main);
@@ -32,7 +29,6 @@
             min-height: 100vh;
         }
 
-        /* --- ШАПКА (NAVBAR) --- */
         .navbar {
             background: linear-gradient(90deg, #1e3a8a 0%, #0f172a 100%) !important;
             border-bottom: 2px solid var(--blue-neon);
@@ -45,7 +41,6 @@
             color: #fff !important;
             letter-spacing: 2px;
             text-transform: uppercase;
-            /* Анимация пульсации */
             animation: glow 2.5s infinite alternate;
         }
         .nav-link {
@@ -54,25 +49,8 @@
             transition: 0.3s;
             position: relative;
         }
-        .nav-link:hover {
-            color: #fff !important;
-            text-shadow: 0 0 10px var(--blue-neon);
-        }
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: 0;
-            left: 0;
-            background-color: var(--blue-neon);
-            transition: width 0.3s;
-        }
-        .nav-link:hover::after {
-            width: 100%;
-        }
+        .nav-link:hover { color: #fff !important; text-shadow: 0 0 10px var(--blue-neon); }
 
-        /* --- ПОИСК --- */
         .search-box { max-width: 700px; margin: 60px auto; }
         .form-control {
             background: rgba(20, 20, 25, 0.8);
@@ -89,7 +67,6 @@
             box-shadow: 0 0 15px rgba(233, 69, 96, 0.3);
             color: #fff;
         }
-        .form-control::placeholder { color: var(--text-muted); }
         .btn-custom {
             background: var(--primary);
             border: none;
@@ -106,7 +83,6 @@
             color: white;
         }
 
-        /* --- КАРТОЧКИ СТАТИСТИКИ --- */
         #results {
             background: rgba(30, 30, 35, 0.6);
             backdrop-filter: blur(10px);
@@ -132,7 +108,6 @@
         .stat-value { color: var(--primary); font-size: 2.5rem; font-weight: 800; line-height: 1; }
         .stat-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); margin-top: 10px; font-weight: 600; }
 
-        /* --- СЕКЦИИ И КАРТОЧКИ СОБЫТИЙ --- */
         .events-section { margin: 80px 0; }
         .events-section h2 {
             font-weight: 800;
@@ -176,13 +151,12 @@
         .event-info-row { display: flex; align-items: center; font-size: 0.9rem; color: #ccc; margin-bottom: 8px; font-weight: 500;}
         .event-info-row i { color: var(--primary); margin-right: 10px; font-size: 1.1rem; }
 
-        /* Таймер */
         .timer-box {
             background: rgba(233, 69, 96, 0.1);
             border: 1px solid rgba(233, 69, 96, 0.3);
             border-radius: 10px;
             padding: 12px;
-            margin-top: auto; /* Прижимает таймер к низу */
+            margin-top: auto;
             margin-bottom: 15px;
             text-align: center;
             box-shadow: inset 0 0 10px rgba(233, 69, 96, 0.1);
@@ -190,7 +164,6 @@
         .timer-label { font-size: 0.7rem; text-transform: uppercase; color: var(--primary); font-weight: 700; letter-spacing: 1px; }
         .timer-value { font-family: monospace; font-size: 1.3rem; font-weight: bold; color: #fff; text-shadow: 0 0 10px rgba(233,69,96,0.5); }
 
-        /* Бейджи */
         .badge-status {
             display: inline-block;
             padding: 6px 12px;
@@ -202,7 +175,6 @@
         }
         .status-soon { background: rgba(255, 214, 10, 0.15); color: #ffd60a; border: 1px solid rgba(255, 214, 10, 0.3); }
 
-        /* Кнопки действий */
         .action-buttons { display: flex; gap: 10px; margin-top: 15px; }
         .btn-action {
             flex-grow: 1;
@@ -219,13 +191,11 @@
         .btn-action-outline { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.3); }
         .btn-action-outline:hover { background: rgba(255,255,255,0.1); border-color: #fff; color: #fff; }
 
-        /* Анимация логотипа */
         @keyframes glow {
             0% { text-shadow: 0 0 10px rgba(59, 130, 246, 0.5), 0 0 20px rgba(59, 130, 246, 0.3); }
             100% { text-shadow: 0 0 20px rgba(59, 130, 246, 0.8), 0 0 40px rgba(59, 130, 246, 0.6), 0 0 50px rgba(59, 130, 246, 0.4); }
         }
 
-        /* Плавный скролл */
         html { scroll-behavior: smooth; }
         #scrimsSection { scroll-margin-top: 100px; }
     </style>
@@ -252,7 +222,6 @@
 </nav>
 
 <main class="container">
-    <!-- Поиск -->
     <section class="search-box text-center">
         <h1 class="mb-4" style="font-weight: 800; letter-spacing: 1px;">Проверь свою статистику</h1>
         <form id="searchForm" class="input-group mb-3 shadow-lg">
@@ -262,7 +231,6 @@
         <div id="errorMessage" class="text-center mt-3" style="color: var(--primary); font-weight: 600;" role="alert"></div>
     </section>
 
-    <!-- Результаты -->
     <section id="results" class="row justify-content-center" aria-live="polite" style="display:none;">
         <div class="col-md-10">
             <h2 id="resultPlayerName" class="text-center mb-5" style="font-weight: 800; color: var(--blue-neon);"></h2>
@@ -301,21 +269,19 @@
         </div>
     </section>
 
-    <!-- Турниры -->
     <section class="events-section" id="tournamentsSection">
         <h2><i class="bi bi-trophy-fill text-warning me-2"></i>Расписание турниров</h2>
         <div class="row g-4" id="tournamentsContainer"></div>
     </section>
 
-    <!-- СКРИМЫ -->
     <section class="events-section" id="scrimsSection">
         <h2><i class="bi bi-crosshair text-danger me-2"></i>Scrims (Практика)</h2>
         <div class="row g-4">
-            <!-- Скрим 1: Noble Practice -->
+            <!-- Скрим 1 -->
             <div class="col-md-6 col-lg-4">
                 <article class="event-card">
                     <div style="overflow: hidden;">
-                        <img src="scrim1.png" alt="Noble Practice" class="event-img">
+                        <img src="scrim1.png" alt="Noble Practice" class="event-img" onerror="this.src='scrim1.jpg'; this.onerror=null;">
                     </div>
                     <div class="event-body">
                         <h3 class="event-title">Noble Practice</h3>
@@ -332,12 +298,12 @@
                 </article>
             </div>
 
-            <!-- Скрим 2: Poyo Divisions -->
+            <!-- Скрим 2 -->
             <div class="col-md-6 col-lg-4">
                 <article class="event-card">
                     <div style="overflow: hidden;">
-                        <!-- Убедитесь, что файл называется scrim2.jpg -->
-                        <img src="scrim2.png" alt="Poyo Divisions" class="event-img">
+                        <!-- Тут тоже добавлена подстраховка на .png -->
+                        <img src="scrim2.jpg" alt="Poyo Divisions" class="event-img" onerror="this.src='scrim2.png'; this.onerror=null;">
                     </div>
                     <div class="event-body">
                         <h3 class="event-title">Poyo Divisions</h3>
@@ -357,13 +323,9 @@
     </section>
 </main>
 
-<!-- Подключаем Bootstrap JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
 <script>
-/* ==========================================
-   1. ПОИСК ИГРОКА
-   ========================================== */
 document.getElementById('searchForm').addEventListener('submit', async e => {
     e.preventDefault();
     const playerInput = document.getElementById('playerName');
@@ -372,28 +334,16 @@ document.getElementById('searchForm').addEventListener('submit', async e => {
     const resultsSec  = document.getElementById('results');
     
     const name = playerInput.value.trim();
+    if (!name) { errDiv.textContent = 'Пожалуйста, введите имя игрока.'; resultsSec.style.display = 'none'; return; }
 
-    if (!name) {
-        errDiv.textContent = 'Пожалуйста, введите имя игрока.';
-        resultsSec.style.display = 'none';
-        return;
-    }
-
-    errDiv.textContent = '';
-    resultsSec.style.display = 'none';
-    searchBtn.disabled = true;
-    searchBtn.textContent = 'Загрузка…';
+    errDiv.textContent = ''; resultsSec.style.display = 'none'; searchBtn.disabled = true; searchBtn.textContent = 'Загрузка…';
 
     try {
         const response = await fetch(`https://fortnite-api.com/v2/stats/br/v2?name=${encodeURIComponent(name)}`);
         const result = await response.json();
-
-        if (!response.ok) {
-            throw new Error(result.error?.message || 'Игрок не найден');
-        }
-
-        const stats = result.data.stats.all.overall;
+        if (!response.ok) throw new Error(result.error?.message || 'Игрок не найден');
         
+        const stats = result.data.stats.all.overall;
         document.getElementById('resultPlayerName').textContent = result.data.account.name;
         document.getElementById('statWins').textContent      = stats.wins;
         document.getElementById('statKills').textContent     = stats.kills;
@@ -409,64 +359,18 @@ document.getElementById('searchForm').addEventListener('submit', async e => {
     }
 });
 
-/* ==========================================
-   2. ТУРНИРЫ
-   ========================================== */
 const tournaments = [
-    {
-        id:1,
-        title:'Arenas Fight Night',
-        region:'EU',
-        format:'Duos Reload Ranked Cup',
-        start:new Date('2026-11-30T21:00:00'), 
-        status:'soon',
-        link:'https://fortnitetracker.com/events/epicgames_S43_ArenaFightNight_BR',
-        description:'Режим: Battle Royale',
-        image:'event1.jpg'
-    },
-    {
-        id:2,
-        title:'Duos Reload Ranked Cup Zero Build',
-        region:'EU',
-        format:'Duos Reload',
-        start:new Date('2026-11-30T21:00:00'),
-        status:'soon',
-        link:'https://fortnitetracker.com/events/epicgames_S43_RankedCupReloadDuos_ZB_EU',
-        description:'Режим: Zero Build',
-        image:'event2.jpg'
-    },
-    {
-        id:3,
-        title:'Zero Build Squads Test Cup',
-        region:'EU',
-        format:'Zero Build',
-        start:new Date('2026-11-30T21:00:00'),
-        status:'soon',
-        link:'https://fortnitetracker.com/events/epicgames_S43_ZeroBuildSquadsTestCup_EU',
-        description:'Режим: Squads Test Cup',
-        image:'event3.jpg'
-    },
-    {
-        id:4,
-        title:'Solo Ranked Cup Battle Royale',
-        region:'EU',
-        format:'Solo',
-        start:new Date('2026-12-01T21:00:00'),
-        status:'soon',
-        link:'https://fortnitetracker.com/events/epicgames_S43_RankedCupSolo_EU',
-        description:'Режим: Battle Royale',
-        image:'event4.jpg'
-    }
+    { id:1, title:'Arenas Fight Night', region:'EU', format:'Duos Reload Ranked Cup', start:new Date('2026-11-30T21:00:00'), link:'https://fortnitetracker.com/events/epicgames_S43_ArenaFightNight_BR', description:'Режим: Battle Royale', image:'event1.jpg' },
+    { id:2, title:'Duos Reload Ranked Cup Zero Build', region:'EU', format:'Duos Reload', start:new Date('2026-11-30T21:00:00'), link:'https://fortnitetracker.com/events/epicgames_S43_RankedCupReloadDuos_ZB_EU', description:'Режим: Zero Build', image:'event2.jpg' },
+    { id:3, title:'Zero Build Squads Test Cup', region:'EU', format:'Zero Build', start:new Date('2026-11-30T21:00:00'), link:'https://fortnitetracker.com/events/epicgames_S43_ZeroBuildSquadsTestCup_EU', description:'Режим: Squads Test Cup', image:'event3.jpg' },
+    { id:4, title:'Solo Ranked Cup Battle Royale', region:'EU', format:'Solo', start:new Date('2026-12-01T21:00:00'), link:'https://fortnitetracker.com/events/epicgames_S43_RankedCupSolo_EU', description:'Режим: Battle Royale', image:'event4.jpg' }
 ];
 
-function formatDate(d){
-    return d.toLocaleDateString('ru-RU',{day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'});
-}
+function formatDate(d){ return d.toLocaleDateString('ru-RU',{day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}); }
 
 function render(){
     const container = document.getElementById('tournamentsContainer');
     container.innerHTML='';
-    
     tournaments.forEach(t=>{
         const timerHtml = `
             <div class="timer-box" data-time="${t.start.getTime()}">
@@ -487,12 +391,9 @@ function render(){
                     <div class="event-body">
                         <h3 class="event-title">${t.title}</h3>
                         <p class="text-muted mb-3" style="font-size: 0.85rem;">${t.description}</p>
-                        
                         <div class="event-info-row"><i class="bi bi-people-fill"></i> ${t.format}</div>
                         <div class="event-info-row"><i class="bi bi-calendar-event"></i> ${formatDate(t.start)}</div>
-                        
                         ${timerHtml}
-                        
                         <div class="action-buttons">
                             <a href="${t.link}" target="_blank" class="btn-action btn-action-outline">
                                 <i class="bi bi-table me-1"></i> Таблица
@@ -506,7 +407,6 @@ function render(){
             </div>`;
         container.insertAdjacentHTML('beforeend', html);
     });
-    
     updateTimers();
 }
 
@@ -515,7 +415,6 @@ function updateTimers(){
     document.querySelectorAll('.timer-box').forEach(box=>{
         const target = parseInt(box.getAttribute('data-time'));
         const diff = target - now;
-
         if(diff > 0){
             const d = Math.floor(diff / (1000 * 60 * 60 * 24));
             const h = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2,'0');
