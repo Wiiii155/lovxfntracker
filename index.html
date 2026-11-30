@@ -92,10 +92,6 @@
         .event-info-row { display: flex; align-items: center; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 8px; font-weight: 500;}
         .event-info-row i { color: var(--primary); margin-right: 10px; font-size: 1.1rem; }
 
-        .timer-box { background: rgba(233, 69, 96, 0.1); border: 1px solid rgba(233, 69, 96, 0.3); border-radius: 10px; padding: 12px; margin-top: auto; margin-bottom: 15px; text-align: center; }
-        .timer-label { font-size: 0.7rem; text-transform: uppercase; color: var(--primary); font-weight: 700; letter-spacing: 1px; }
-        .timer-value { font-family: monospace; font-size: 1.3rem; font-weight: bold; }
-
         .badge-status { display: inline-block; padding: 6px 12px; border-radius: 8px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
         .status-soon { background: rgba(255, 214, 10, 0.15); color: #ffd60a; border: 1px solid rgba(255, 214, 10, 0.3); }
 
@@ -118,9 +114,6 @@
         .training-progress-bar { height: 100%; width: 0; background: linear-gradient(90deg, var(--blue-neon), var(--primary)); transition: width .25s; }
         .warmup-result { min-height: 100px; padding: 18px; margin-top: 15px; border-radius: 12px; background: rgba(0,0,0,.3); border: 1px solid rgba(59,130,246,.25); transition: 0.3s; }
 
-        .tournament-tools { display: flex; flex-wrap: wrap; gap: 10px; margin: -10px 0 25px; }
-        .filter-chip { border: 1px solid rgba(255,255,255,.2); color: #fff; background: rgba(255,255,255,.04); border-radius: 30px; padding: 8px 15px; font-weight: 700; font-size: .85rem; transition: 0.3s; }
-        .filter-chip.active, .filter-chip:hover { background: var(--primary); border-color: var(--primary); color: #fff; box-shadow: 0 0 15px rgba(233,69,96,0.5); transform: translateY(-2px); }
         .favorite-btn { border: 1px solid rgba(255,255,255,.22); color: #fff; background: transparent; border-radius: 9px; padding: 5px 10px; transition: 0.2s; }
         .favorite-btn.active { color: #ffd60a; border-color: #ffd60a; box-shadow: 0 0 10px rgba(255,214,10,0.4); }
         .empty-events { color: var(--text-muted); text-align: center; padding: 30px; border: 1px dashed rgba(255,255,255,.2); border-radius: 14px; }
@@ -261,8 +254,8 @@
         </button>
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav ms-auto">
-                <li class="nav-item"><a class="nav-link" href="#tournamentsSection">Турниры</a></li>
-                <li class="nav-item"><a class="nav-link" href="#championsSection">Чемпионы</a></li> <!-- Новая вкладка -->
+                <li class="nav-item"><a class="nav-link" href="#scheduleSection">Расписание</a></li>
+                <li class="nav-item"><a class="nav-link" href="#championsSection">Чемпионы</a></li>
                 <li class="nav-item"><a class="nav-link" href="#scrimsSection">Scrims</a></li>
                 <li class="nav-item"><a class="nav-link" href="#toolsSection">Тулзы</a></li>
                 <li class="nav-item"><a class="nav-link" href="#mapSection">Карта</a></li>
@@ -303,16 +296,12 @@
         </div>
     </section>
 
-    <!-- Турниры -->
-    <section class="events-section" id="tournamentsSection">
-        <h2><i class="bi bi-trophy-fill text-warning me-2"></i>Расписание турниров</h2>
-        <div class="tournament-tools" id="tournamentFilters">
-            <button class="filter-chip active" type="button" data-filter="all">Все турниры</button>
-            <button class="filter-chip" type="button" data-filter="br">Battle Royale</button>
-            <button class="filter-chip" type="button" data-filter="zb">Zero Build</button>
-            <button class="filter-chip" type="button" data-filter="favorites"><i class="bi bi-star-fill me-1"></i>Избранное</button>
+    <!-- Расписание турниров (только заголовок) -->
+    <section class="events-section" id="scheduleSection">
+        <h2><i class="bi bi-calendar-event text-warning me-2"></i>Расписание турниров</h2>
+        <div class="text-center p-5 rounded-4" style="background: rgba(255,255,255,0.02); border: 1px dashed rgba(255,255,255,0.1);">
+            <p class="text-muted mb-0" style="font-size: 1.1rem;">Скоро здесь появится расписание актуальных турниров.</p>
         </div>
-        <div class="row g-4" id="tournamentsContainer"></div>
     </section>
 
     <!-- ЧЕМПИОНЫ FNCS -->
@@ -672,141 +661,6 @@ document.getElementById('searchForm').addEventListener('submit', async e => {
     }
 });
 
-// --- ТУРНИРЫ ---
-const tournaments = [
-    { id:1, title:'Arenas Fight Night', region:'EU', format:'Duos Reload Ranked Cup', start:new Date('2026-11-30T21:00:00'), link:'https://fortnitetracker.com/events/epicgames_S43_ArenaFightNight_BR', description:'Режим: Battle Royale', image:'event1.jpg' },
-    { id:2, title:'Duos Reload Ranked Cup Zero Build', region:'EU', format:'Duos Reload', start:new Date('2026-11-30T21:00:00'), link:'https://fortnitetracker.com/events/epicgames_S43_RankedCupReloadDuos_ZB_EU', description:'Режим: Zero Build', image:'event2.jpg' },
-    { id:3, title:'Zero Build Squads Test Cup', region:'EU', format:'Zero Build', start:new Date('2026-11-30T21:00:00'), link:'https://fortnitetracker.com/events/epicgames_S43_ZeroBuildSquadsTestCup_EU', description:'Режим: Squads Test Cup', image:'event3.jpg' },
-    { id:4, title:'Solo Ranked Cup Battle Royale', region:'EU', format:'Solo', start:new Date('2026-12-01T21:00:00'), link:'https://fortnitetracker.com/events/epicgames_S43_RankedCupSolo_EU', description:'Режим: Battle Royale', image:'event4.jpg' }
-];
-
-function formatDate(d){ return d.toLocaleDateString('ru-RU',{day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}); }
-
-function renderTournaments(){
-    const container = document.getElementById('tournamentsContainer');
-    container.innerHTML='';
-    tournaments.forEach((t, index)=>{
-        const isZeroBuild = t.description.toLowerCase().includes('zero build');
-        const timerHtml = `
-            <div class="timer-box" data-time="${t.start.getTime()}">
-                <div class="timer-label">До начала</div>
-                <div class="timer-value">--:--:--</div>
-            </div>`;
-
-        const html = `
-            <div class="col-md-6 col-lg-3 tournament-item" data-mode="${isZeroBuild ? 'zb' : 'br'}" data-id="${t.id}" style="animation-delay: ${index * 0.1}s">
-                <article class="event-card">
-                    <div style="overflow: hidden;">
-                        <img src="${t.image}" alt="${t.title}" class="event-img" loading="lazy" onerror="this.src='https://placehold.co/600x400/222/fff?text=No+Image'">
-                    </div>
-                    <div class="p-3 pb-0 d-flex justify-content-between align-items-center">
-                        <span class="badge-status status-soon">Скоро</span>
-                        <div class="d-flex align-items-center gap-2">
-                            <span class="text-muted small"><i class="bi bi-globe-europe-africa me-1"></i> ${t.region}</span>
-                            <button class="favorite-btn" type="button" data-favorite="${t.id}"><i class="bi bi-star"></i></button>
-                        </div>
-                    </div>
-                    <div class="event-body">
-                        <h3 class="event-title">${t.title}</h3>
-                        <p class="text-muted mb-3" style="font-size: 0.85rem;">${t.description}</p>
-                        <div class="event-info-row"><i class="bi bi-people-fill"></i> ${t.format}</div>
-                        <div class="event-info-row"><i class="bi bi-calendar-event"></i> ${formatDate(t.start)}</div>
-                        ${timerHtml}
-                        <div class="action-buttons">
-                            <a href="${t.link}" target="_blank" class="btn-action btn-action-outline"><i class="bi bi-table me-1"></i> Таблица</a>
-                            <a href="${t.link}" target="_blank" class="btn-action btn-action-primary">Детали <i class="bi bi-arrow-right ms-1"></i></a>
-                        </div>
-                    </div>
-                </article>
-            </div>`;
-        container.insertAdjacentHTML('beforeend', html);
-    });
-    updateTimers();
-    setupTournamentFilters();
-}
-
-function updateTimers(){
-    const now = Date.now();
-    document.querySelectorAll('.timer-box').forEach(box=>{
-        const target = parseInt(box.getAttribute('data-time'));
-        const diff = target - now;
-        if(diff > 0){
-            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-            const h = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2,'0');
-            const m = String(Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60))).padStart(2,'0');
-            const s = String(Math.floor((diff % (1000 * 60)) / 1000)).padStart(2,'0');
-            box.querySelector('.timer-value').textContent = d > 0 ? `${d}д ${h}:${m}:${s}` : `${h}:${m}:${s}`;
-        } else {
-            box.innerHTML = '<div class="text-success small fw-bold"><i class="bi bi-check-circle"></i> Началось</div>';
-        }
-    });
-}
-
-// --- ФИЛЬТРЫ ТУРНИРОВ ---
-function setupTournamentFilters() {
-    const favorites = new Set(JSON.parse(localStorage.getItem('lovxfnFavorites') || '[]').map(String));
-    let activeFilter = 'all';
-
-    function applyFilter() {
-        const cards = [...document.querySelectorAll('.tournament-item')];
-        let visible = 0;
-        cards.forEach(card => {
-            const show = activeFilter === 'all'
-                || (activeFilter === 'favorites' && favorites.has(card.dataset.id))
-                || card.dataset.mode === activeFilter;
-            card.classList.toggle('d-none', !show);
-            if (show) visible++;
-        });
-        let empty = document.getElementById('emptyTournaments');
-        if (!visible) {
-            if (!empty) {
-                empty = document.createElement('div');
-                empty.id = 'emptyTournaments';
-                empty.className = 'col-12 empty-events mt-4';
-                empty.textContent = 'Пока здесь нет турниров. Добавь турнир в избранное или выбери другой фильтр.';
-                document.getElementById('tournamentsContainer').appendChild(empty);
-            }
-        } else if (empty) empty.remove();
-    }
-
-    const filtersContainer = document.getElementById('tournamentFilters');
-    const newFiltersContainer = filtersContainer.cloneNode(true);
-    filtersContainer.parentNode.replaceChild(newFiltersContainer, filtersContainer);
-
-    newFiltersContainer.querySelectorAll('[data-filter]').forEach(button => {
-        button.classList.toggle('active', button.dataset.filter === activeFilter);
-        button.addEventListener('click', () => {
-            activeFilter = button.dataset.filter;
-            newFiltersContainer.querySelectorAll('[data-filter]').forEach(item =>
-                item.classList.toggle('active', item === button)
-            );
-            applyFilter();
-        });
-    });
-
-    document.querySelectorAll('[data-favorite]').forEach(button => {
-        const id = button.dataset.favorite;
-        const paint = () => {
-            const selected = favorites.has(id);
-            button.classList.toggle('active', selected);
-            button.innerHTML = selected ? '<i class="bi bi-star-fill"></i>' : '<i class="bi bi-star"></i>';
-        };
-        paint();
-        
-        const newBtn = button.cloneNode(true);
-        button.parentNode.replaceChild(newBtn, button);
-        
-        newBtn.addEventListener('click', () => {
-            if (favorites.has(id)) favorites.delete(id);
-            else favorites.add(id);
-            localStorage.setItem('lovxfnFavorites', JSON.stringify([...favorites]));
-            paint();
-            applyFilter();
-        });
-    });
-    applyFilter();
-}
-
 // --- ТРЕНИРОВОЧНЫЙ ЦЕНТР ---
 const warmupIdeas = [
     { title: 'Механика и редактура', text: '5 минут свободной стройки, 5 минут редактуры под таймер и 3 минуты быстрых правок без ошибок.' },
@@ -925,8 +779,6 @@ function setupTeamHub() {
     }
 
     function calculateMatchPoints(place, kills) {
-        // Новая система: Victory Royale (1 место) = 65 очков, каждое следующее на 2 меньше.
-        // 25 место = 2 очка. Каждое убийство = 2 очка.
         let placementPoints = 0;
         
         if (place === 1) placementPoints = 65;
@@ -1076,12 +928,10 @@ function setupTeamHub() {
 
 // --- ЗАПУСК ---
 window.addEventListener('load', () => {
-    renderTournaments();
     setupTrainingHub();
     setupTools();
     initMap();
     setupTeamHub();
-    setInterval(updateTimers, 1000);
 });
 </script>
 </body>
