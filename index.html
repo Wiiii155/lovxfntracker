@@ -238,35 +238,18 @@
         </div>
     </section>
 
-    <!-- ТУЛЗЫ -->
+    <!-- ТУЛЗЫ (Только рулетка) -->
     <section class="events-section" id="toolsSection">
         <h2><i class="bi bi-tools text-info me-2"></i>Скрим-тулзы <span class="badge bg-info text-dark ms-2" style="font-size: 0.6rem; vertical-align: middle;">NEW</span></h2>
         <div class="row g-4">
-            <div class="col-lg-7">
-                <div class="tool-card">
-                    <h3 class="event-title mb-3">Калькулятор очков</h3>
-                    <p class="text-muted small mb-3">1 место = 9 · 2–5 место = 4 · 6–25 место = 2 · 1 килл = <strong class="text-warning">7</strong></p>
-                    <div class="row g-3">
-                        <div class="col-6">
-                            <label class="text-muted small mb-1">Убийства</label>
-                            <input type="number" id="calcKills" class="tool-input" value="0" min="0">
-                        </div>
-                        <div class="col-6">
-                            <label class="text-muted small mb-1">Место (1-25)</label>
-                            <input type="number" id="calcPlace" class="tool-input" value="1" min="1" max="25">
-                        </div>
-                    </div>
-                    <div class="tool-result" id="calcResult">0 очков</div>
-                </div>
-            </div>
-            <div class="col-lg-5">
+            <div class="col-lg-12">
                 <div class="tool-card d-flex flex-column text-center">
                     <h3 class="event-title mb-3">Рулетка дропа</h3>
                     <p class="text-muted small">Не знаешь, куда прыгать? Доверься судьбе!</p>
                     <div class="my-auto py-4">
-                        <div id="rouletteResult" class="hub-number" style="font-size: 2rem; color: #ffd60a; transition: 0.3s;">Нажми кнопку</div>
+                        <div id="rouletteResult" class="hub-number" style="font-size: 2.5rem; color: #ffd60a; transition: 0.3s;">Нажми кнопку</div>
                     </div>
-                    <button id="spinButton" class="btn-action btn-action-primary w-100 mt-2">
+                    <button id="spinButton" class="btn-action btn-action-primary w-100 mt-2" style="max-width: 400px; margin: 0 auto;">
                         <i class="bi bi-shuffle me-1"></i> Крутить рулетку
                     </button>
                 </div>
@@ -329,41 +312,41 @@
                 <div class="col-lg-6">
                     <div class="hub-card">
                         <h3><i class="bi bi-controller me-2"></i>Match Tracker</h3>
-                        <p class="hub-muted">Записывай результаты каждой игры.</p>
+                        <p class="hub-muted">Записывай результаты каждой игры. (1 килл = 2 очка).</p>
                         <label>Количество убийств</label>
                         <input type="number" id="matchKills" class="hub-input" min="0" value="0">
                         <label class="mt-3">Занятое место</label>
                         <select id="matchPlace" class="hub-input">
-                            <option value="1">Victory Royale (+9)</option>
-                            <option value="2">Top 2 (+4)</option>
-                            <option value="3">Top 3 (+4)</option>
-                            <option value="4">Top 4 (+4)</option>
-                            <option value="5">Top 5 (+4)</option>
-                            <option value="6">Top 6 (+2)</option>
-                            <option value="7">Top 7 (+2)</option>
-                            <option value="8">Top 8 (+2)</option>
-                            <option value="9">Top 9 (+2)</option>
-                            <option value="10">Top 10 (+2)</option>
-                            <option value="11">Top 11 (+2)</option>
-                            <option value="12">Top 12 (+2)</option>
-                            <option value="13">Top 13 (+2)</option>
-                            <option value="14">Top 14 (+2)</option>
-                            <option value="15">Top 15 (+2)</option>
-                            <option value="16">Top 16 (+2)</option>
-                            <option value="17">Top 17 (+2)</option>
-                            <option value="18">Top 18 (+2)</option>
-                            <option value="19">Top 19 (+2)</option>
-                            <option value="20">Top 20 (+2)</option>
-                            <option value="21">Top 21 (+2)</option>
-                            <option value="22">Top 22 (+2)</option>
-                            <option value="23">Top 23 (+2)</option>
-                            <option value="24">Top 24 (+2)</option>
+                            <option value="1">Victory Royale (+65)</option>
+                            <option value="2">Top 2 (+54)</option>
+                            <option value="3">Top 3 (+50)</option>
+                            <option value="4">Top 4 (+47)</option>
+                            <option value="5">Top 5 (+44)</option>
+                            <option value="6">Top 6 (+41)</option>
+                            <option value="7">Top 7 (+38)</option>
+                            <option value="8">Top 8 (+36)</option>
+                            <option value="9">Top 9 (+34)</option>
+                            <option value="10">Top 10 (+32)</option>
+                            <option value="11">Top 11 (+30)</option>
+                            <option value="12">Top 12 (+28)</option>
+                            <option value="13">Top 13 (+26)</option>
+                            <option value="14">Top 14 (+24)</option>
+                            <option value="15">Top 15 (+22)</option>
+                            <option value="16">Top 16 (+20)</option>
+                            <option value="17">Top 17 (+18)</option>
+                            <option value="18">Top 18 (+16)</option>
+                            <option value="19">Top 19 (+14)</option>
+                            <option value="20">Top 20 (+12)</option>
+                            <option value="21">Top 21 (+10)</option>
+                            <option value="22">Top 22 (+8)</option>
+                            <option value="23">Top 23 (+6)</option>
+                            <option value="24">Top 24 (+4)</option>
                             <option value="25">Top 25 (+2)</option>
                         </select>
                         <div class="match-preview">
                             <div>
                                 <span class="hub-muted">Очки за игру</span>
-                                <div class="hub-number" id="matchPoints">10</div>
+                                <div class="hub-number" id="matchPoints">65</div>
                             </div>
                             <div>
                                 <span class="hub-muted">Убийства</span>
@@ -653,33 +636,8 @@ function setupTrainingHub() {
     });
 }
 
-// --- СКРИМ-ТУЛЗЫ ---
+// --- СКРИМ-ТУЛЗЫ (Рулетка) ---
 function setupTools() {
-    const calcKills = document.getElementById('calcKills');
-    const calcPlace = document.getElementById('calcPlace');
-    const calcResult = document.getElementById('calcResult');
-
-    function calculatePoints() {
-        const kills = parseInt(calcKills.value) || 0;
-        let place = parseInt(calcPlace.value) || 25;
-        if (place < 1) place = 1;
-        if (place > 25) place = 25;
-        calcPlace.value = place;
-
-        let placementPoints = 0;
-        if (place === 1) placementPoints = 9;
-        else if (place >= 2 && place <= 5) placementPoints = 4;
-        else if (place >= 6 && place <= 25) placementPoints = 2;
-
-        // Изменено: килл теперь дает 7 очков
-        const total = placementPoints + (kills * 7);
-        calcResult.textContent = `${total} очков`;
-    }
-
-    calcKills.addEventListener('input', calculatePoints);
-    calcPlace.addEventListener('input', calculatePoints);
-    calculatePoints();
-
     const locations = [
         'Тилтед Тауэрс', 'Сэнди Спрингс', 'Плезант Парк', 'Ретейл Роу', 
         'Лути Лейк', 'Слэппи Шорс', 'Кэтти Корнер', 'Лейзи Лейк',
@@ -756,18 +714,37 @@ function setupTeamHub() {
     }
 
     function calculateMatchPoints(place, kills) {
+        // Новая система: Victory Royale (1 место) = 65 очков, каждое следующее на 2 меньше.
+        // 25 место = 2 очка. Каждое убийство = 2 очка.
         let placementPoints = 0;
+        
+        if (place === 1) placementPoints = 65;
+        else if (place === 2) placementPoints = 54;
+        else if (place === 3) placementPoints = 50;
+        else if (place === 4) placementPoints = 47;
+        else if (place === 5) placementPoints = 44;
+        else if (place === 6) placementPoints = 41;
+        else if (place === 7) placementPoints = 38;
+        else if (place === 8) placementPoints = 36;
+        else if (place === 9) placementPoints = 34;
+        else if (place === 10) placementPoints = 32;
+        else if (place === 11) placementPoints = 30;
+        else if (place === 12) placementPoints = 28;
+        else if (place === 13) placementPoints = 26;
+        else if (place === 14) placementPoints = 24;
+        else if (place === 15) placementPoints = 22;
+        else if (place === 16) placementPoints = 20;
+        else if (place === 17) placementPoints = 18;
+        else if (place === 18) placementPoints = 16;
+        else if (place === 19) placementPoints = 14;
+        else if (place === 20) placementPoints = 12;
+        else if (place === 21) placementPoints = 10;
+        else if (place === 22) placementPoints = 8;
+        else if (place === 23) placementPoints = 6;
+        else if (place === 24) placementPoints = 4;
+        else if (place >= 25) placementPoints = 2;
 
-        if (place === 1) {
-            placementPoints = 9;
-        } else if (place >= 2 && place <= 5) {
-            placementPoints = 4;
-        } else if (place >= 6 && place <= 25) {
-            placementPoints = 2;
-        }
-
-        // Изменено: килл теперь дает 7 очков
-        const killPoints = kills * 7;
+        const killPoints = kills * 2;
         return placementPoints + killPoints;
     }
 
