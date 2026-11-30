@@ -21,7 +21,6 @@
             --bg-dark: #131317;
             --bg-card: #2e2e35;
             --text-main: #f4f4f4;
-            --text-muted: #a1a1aa;
             --blue-neon: #3b82f6;
             --gold: #ffd700;
         }
@@ -59,7 +58,51 @@
         .nav-link:hover::after { width: 100%; }
         .nav-link:hover { color: #fff !important; text-shadow: 0 0 10px var(--blue-neon); }
 
-        .events-section { margin: 80px 0; }
+        /* --- СТИЛИ ДЛЯ СОЦСЕТЕЙ --- */
+        .social-links-bar {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            padding: 15px 0;
+            margin-top: 5px;
+        }
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #fff !important;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+        }
+        .social-btn:hover {
+            transform: translateY(-3px);
+            color: #fff !important;
+        }
+        .social-btn.telegram:hover {
+            background: rgba(0, 136, 204, 0.2);
+            border-color: #0088cc;
+            box-shadow: 0 0 15px rgba(0, 136, 204, 0.4);
+        }
+        .social-btn.tiktok:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #fff;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+        }
+        .social-btn.donationalerts:hover {
+            background: rgba(249, 60, 60, 0.2);
+            border-color: #f93c3c;
+            box-shadow: 0 0 15px rgba(249, 60, 60, 0.4);
+        }
+        .social-btn i { font-size: 1.2rem; }
+
+        .events-section { margin: 60px 0 80px; }
         .events-section h2 {
             font-weight: 800; font-size: 2rem; text-transform: uppercase;
             letter-spacing: 1px; margin-bottom: 30px; border-left: 5px solid var(--primary); padding-left: 15px;
@@ -70,7 +113,6 @@
             background: var(--bg-card); border: 1px solid rgba(255, 255, 255, 0.05);
             border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; height: 100%;
             transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s, border-color 0.3s;
-            animation: fadeInUp 0.8s ease forwards; opacity: 0;
         }
         .event-card:hover { transform: translateY(-8px); box-shadow: 0 15px 35px rgba(0,0,0,0.6), 0 0 25px rgba(233, 69, 96, 0.2); border-color: rgba(233, 69, 96, 0.5); }
         .event-img { width: 100%; height: 200px; object-fit: cover; transition: transform 0.5s; }
@@ -102,10 +144,6 @@
         .training-progress-bar { height: 100%; width: 0; background: linear-gradient(90deg, var(--blue-neon), var(--primary)); transition: width .25s; }
         .warmup-result { min-height: 100px; padding: 18px; margin-top: 15px; border-radius: 12px; background: rgba(0,0,0,.3); border: 1px solid rgba(59,130,246,.25); transition: 0.3s; }
 
-        .favorite-btn { border: 1px solid rgba(255,255,255,.22); color: #fff; background: transparent; border-radius: 9px; padding: 5px 10px; transition: 0.2s; }
-        .favorite-btn.active { color: #ffd60a; border-color: #ffd60a; box-shadow: 0 0 10px rgba(255,214,10,0.4); }
-        .empty-events { color: #d1d1d6; text-align: center; padding: 30px; border: 1px dashed rgba(255,255,255,.2); border-radius: 14px; }
-
         #map { height: 750px; width: 100%; border-radius: 20px; border: 1px solid rgba(255,255,255,.1); box-shadow: 0 10px 40px rgba(0,0,0,0.5); z-index: 1; background: var(--bg-dark); }
         .leaflet-image-layer { image-rendering: auto; }
         .leaflet-container { background: var(--bg-dark) !important; }
@@ -114,7 +152,6 @@
         .tool-card:hover { border-color: rgba(255,255,255,0.15); box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
         .tool-input { background: rgba(0,0,0,0.2); border: 1px solid #41414a; color: #fff; border-radius: 8px; padding: 10px; width: 100%; transition: 0.2s; }
         .tool-input:focus { border-color: var(--blue-neon); outline: none; }
-        .tool-result { font-size: 2rem; font-weight: bold; color: var(--blue-neon); text-align: center; margin-top: 15px; }
 
         .team-hub { background: var(--bg-card); border: 1px solid rgba(255,255,255,.05); border-radius: 20px; padding: 22px; }
         .hub-card { height: 100%; padding: 25px; background: #23232b; border: 1px solid rgba(255,255,255,.05); border-radius: 16px; transition: .3s; }
@@ -215,16 +252,16 @@
             0% { text-shadow: 0 0 10px rgba(233, 69, 96, 0.3); }
             100% { text-shadow: 0 0 20px rgba(233, 69, 96, 0.6), 0 0 30px rgba(233, 69, 96, 0.4); }
         }
-        @keyframes fadeInDown {
-            from { opacity: 0; transform: translateY(-30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
         @keyframes fadeInUp {
             from { opacity: 0; transform: translateY(30px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
         html { scroll-behavior: smooth; }
+
+        @media (max-width: 768px) {
+            .social-links-bar { justify-content: center; flex-wrap: wrap; }
+        }
     </style>
 </head>
 <body>
@@ -254,9 +291,22 @@
     </div>
 </nav>
 
+<!-- НОВАЯ ПАНЕЛЬ С СОЦСЕТЯМИ -->
+<div class="social-links-bar container">
+    <a href="https://t.me/Wi56782" target="_blank" class="social-btn telegram">
+        <i class="bi bi-telegram"></i> Telegram
+    </a>
+    <a href="https://www.tiktok.com/@w1lodya" target="_blank" class="social-btn tiktok">
+        <i class="bi bi-tiktok"></i> TikTok
+    </a>
+    <a href="https://www.donationalerts.com/r/wolodyav2" target="_blank" class="social-btn donationalerts">
+        <i class="bi bi-currency-dollar"></i> DonationAlerts
+    </a>
+</div>
+
 <main class="container">
     <!-- Расписание турниров (только заголовок) -->
-    <section class="events-section" id="scheduleSection" style="margin-top: 60px;">
+    <section class="events-section" id="scheduleSection" style="margin-top: 20px;">
         <h2><i class="bi bi-calendar-event text-warning me-2"></i>Расписание турниров</h2>
         <div class="text-center p-5 rounded-4" style="background: rgba(255,255,255,0.02); border: 1px dashed rgba(255,255,255,0.1);">
             <p class="mb-0" style="font-size: 1.1rem; color: #d1d1d6;">Скоро здесь появится расписание актуальных турниров.</p>
