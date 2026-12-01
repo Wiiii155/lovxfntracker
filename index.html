@@ -643,31 +643,38 @@ particlesJS("particles-js", {
 });
 
 // --- ТРЕКЕР ТУРНИРОВ (api-fortnite.com) ---
-const FORTNITE_API_KEY = '0b4f7afea4b020e37af716ba8002d69e9eefcc7ab49a8f1bf9ba121e0b144e4d'; // Ваш ключ
+const FORTNITE_API_KEY = '6e441dd41cfe1b00f693f0d039427069b772766b0bc19698cdc6f86ae6cecdc5'; 
 
 async function fetchTournaments() {
     const container = document.getElementById('tournamentsContainer');
     if (!container) return;
 
-    // Проверяем кэш (чтобы не тратить лимиты API)
+    // 1. Проверяем кэш
     const cachedData = localStorage.getItem('lovxfnTournamentsCache');
     const cacheTime = localStorage.getItem('lovxfnTournamentsCacheTime');
     const now = new Date().getTime();
 
-    if (cachedData && cacheTime && (now - cacheTime < 10 * 60 * 1000)) { // Кэш на 10 минут
+    if (cachedData && cacheTime && (now - cacheTime < 60 * 60 * 1000)) {
         renderTournaments(JSON.parse(cachedData));
         return;
     }
 
     try {
-        // Запрос к API
-        const response = await fetch('https://prod.api-fortnite.com/api/v1/events/global', {
+        // 2. Обход CORS через прокси
+        const targetUrl = 'https://prod.api-fortnite.com/api/v1/events/global';
+        const proxyUrl = `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`;
+
+        const response = await fetch(proxyUrl, {
+            method: 'GET',
             headers: {
                 'x-api-key': FORTNITE_API_KEY
             }
         });
 
-        if (!response.ok) throw new Error('Ошибка сети или неверный API-ключ');
+        if (!response.ok) {
+            const errorText = await response.text();
+            throw new Error(`HTTP ${response.status}: ${errorText}`);
+        }
 
         const data = await response.json();
         
@@ -678,12 +685,12 @@ async function fetchTournaments() {
         renderTournaments(data);
 
     } catch (error) {
-        console.error('Ошибка загрузки турниров:', error);
+        console.error('Детали ошибки:', error);
         container.innerHTML = `
             <div class="col-12 text-center p-5 rounded-4" style="background: rgba(233, 69, 96, 0.05); border: 1px dashed rgba(233, 69, 96, 0.3);">
                 <i class="bi bi-exclamation-triangle text-danger fs-1 mb-3"></i>
                 <h4 class="text-white">Не удалось загрузить расписание</h4>
-                <p class="mb-0" style="color: #d1d1d6;">Проверьте API-ключ или попробуйте позже.</p>
+                <p class="mb-0" style="color: #d1d1d6;">Ошибка: ${error.message}. Попробуйте позже.</p>
             </div>
         `;
     }
@@ -693,7 +700,6 @@ function renderTournaments(data) {
     const container = document.getElementById('tournamentsContainer');
     container.innerHTML = '';
 
-    // Пытаемся найти массив событий (API может возвращать по-разному)
     let events = [];
     if (Array.isArray(data)) events = data;
     else if (data.events) events = data.events;
@@ -704,14 +710,12 @@ function renderTournaments(data) {
         return;
     }
 
-    // Сортируем по времени начала (если есть)
     events.sort((a, b) => {
         const timeA = a.startTime || a.beginTime || a.start_time || 0;
         const timeB = b.startTime || b.beginTime || b.start_time || 0;
         return new Date(timeA) - new Date(timeB);
     });
 
-    // Рендерим карточки
     events.forEach(event => {
         const title = event.name || event.title || 'Турнир Fortnite';
         const startTime = event.startTime || event.beginTime || event.start_time;
