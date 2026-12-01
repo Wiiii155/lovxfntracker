@@ -305,11 +305,18 @@
 </div>
 
 <main class="container">
-    <!-- Расписание турниров (только заголовок) -->
+    <!-- Расписание турниров -->
     <section class="events-section" id="scheduleSection" style="margin-top: 20px;">
         <h2><i class="bi bi-calendar-event text-warning me-2"></i>Расписание турниров</h2>
-        <div class="text-center p-5 rounded-4" style="background: rgba(255,255,255,0.02); border: 1px dashed rgba(255,255,255,0.1);">
-            <p class="mb-0" style="font-size: 1.1rem; color: #d1d1d6;">Скоро здесь появится расписание актуальных турниров.</p>
+        
+        <!-- Контейнер для турниров -->
+        <div class="row g-4" id="tournamentsContainer">
+            <div class="col-12 text-center py-4">
+                <div class="spinner-border text-warning" role="status" style="width: 3rem; height: 3rem;">
+                    <span class="visually-hidden">Загрузка...</span>
+                </div>
+                <p class="mt-3" style="color: #d1d1d6;">Загрузка актуальных турниров...</p>
+            </div>
         </div>
     </section>
 
@@ -405,7 +412,6 @@
                         <div class="event-info-row"><i class="bi bi-people-fill"></i> Trios / Squads</div>
                         <div class="event-info-row"><i class="bi bi-clock-fill"></i> Каждый день с 19:00 МСК</div>
                         <div class="action-buttons mt-auto">
-                            <!-- ИЗМЕНЕНА ССЫЛКА ЗДЕСЬ -->
                             <a href="https://discord.gg/eu" target="_blank" class="btn-action btn-action-outline">Перейти к Noble <i class="bi bi-arrow-right ms-1"></i></a>
                         </div>
                     </div>
@@ -635,6 +641,112 @@ particlesJS("particles-js", {
   },
   "retina_detect": true
 });
+
+// --- ТРЕКЕР ТУРНИРОВ (api-fortnite.com) ---
+const FORTNITE_API_KEY = '0b4f7afea4b020e37af716ba8002d69e9eefcc7ab49a8f1bf9ba121e0b144e4d'; // Ваш ключ
+
+async function fetchTournaments() {
+    const container = document.getElementById('tournamentsContainer');
+    if (!container) return;
+
+    // Проверяем кэш (чтобы не тратить лимиты API)
+    const cachedData = localStorage.getItem('lovxfnTournamentsCache');
+    const cacheTime = localStorage.getItem('lovxfnTournamentsCacheTime');
+    const now = new Date().getTime();
+
+    if (cachedData && cacheTime && (now - cacheTime < 10 * 60 * 1000)) { // Кэш на 10 минут
+        renderTournaments(JSON.parse(cachedData));
+        return;
+    }
+
+    try {
+        // Запрос к API
+        const response = await fetch('https://prod.api-fortnite.com/api/v1/events/global', {
+            headers: {
+                'x-api-key': FORTNITE_API_KEY
+            }
+        });
+
+        if (!response.ok) throw new Error('Ошибка сети или неверный API-ключ');
+
+        const data = await response.json();
+        
+        // Сохраняем в кэш
+        localStorage.setItem('lovxfnTournamentsCache', JSON.stringify(data));
+        localStorage.setItem('lovxfnTournamentsCacheTime', now);
+
+        renderTournaments(data);
+
+    } catch (error) {
+        console.error('Ошибка загрузки турниров:', error);
+        container.innerHTML = `
+            <div class="col-12 text-center p-5 rounded-4" style="background: rgba(233, 69, 96, 0.05); border: 1px dashed rgba(233, 69, 96, 0.3);">
+                <i class="bi bi-exclamation-triangle text-danger fs-1 mb-3"></i>
+                <h4 class="text-white">Не удалось загрузить расписание</h4>
+                <p class="mb-0" style="color: #d1d1d6;">Проверьте API-ключ или попробуйте позже.</p>
+            </div>
+        `;
+    }
+}
+
+function renderTournaments(data) {
+    const container = document.getElementById('tournamentsContainer');
+    container.innerHTML = '';
+
+    // Пытаемся найти массив событий (API может возвращать по-разному)
+    let events = [];
+    if (Array.isArray(data)) events = data;
+    else if (data.events) events = data.events;
+    else if (data.data) events = data.data;
+
+    if (events.length === 0) {
+        container.innerHTML = '<div class="col-12 text-center py-5"><p style="color: #d1d1d6;">Сейчас нет активных или предстоящих турниров.</p></div>';
+        return;
+    }
+
+    // Сортируем по времени начала (если есть)
+    events.sort((a, b) => {
+        const timeA = a.startTime || a.beginTime || a.start_time || 0;
+        const timeB = b.startTime || b.beginTime || b.start_time || 0;
+        return new Date(timeA) - new Date(timeB);
+    });
+
+    // Рендерим карточки
+    events.forEach(event => {
+        const title = event.name || event.title || 'Турнир Fortnite';
+        const startTime = event.startTime || event.beginTime || event.start_time;
+        const region = event.region || 'Global';
+        const link = event.link || event.url || '#';
+        const image = event.image || event.imageUrl || 'https://placehold.co/600x400/2e2e35/fff?text=Tournament';
+
+        const dateStr = startTime ? new Date(startTime).toLocaleString('ru-RU', {
+            day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'
+        }) : 'Дата уточняется';
+
+        const cardHtml = `
+            <div class="col-md-6 col-lg-4">
+                <article class="event-card h-100">
+                    <div style="overflow: hidden; height: 160px;">
+                        <img src="${image}" alt="${title}" class="event-img" style="height: 100%; object-fit: cover;" onerror="this.src='https://placehold.co/600x400/2e2e35/fff?text=No+Image'">
+                    </div>
+                    <div class="p-3 d-flex flex-column h-100">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge" style="background: var(--primary);">${region}</span>
+                            <span class="text-warning small"><i class="bi bi-clock me-1"></i>${dateStr}</span>
+                        </div>
+                        <h3 class="event-title" style="font-size: 1.1rem; margin-bottom: 15px;">${title}</h3>
+                        <div class="mt-auto">
+                            <a href="${link}" target="_blank" class="btn-action btn-action-primary w-100" style="display: block; text-decoration: none;">
+                                Подробнее <i class="bi bi-box-arrow-up-right ms-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        `;
+        container.insertAdjacentHTML('beforeend', cardHtml);
+    });
+}
 
 // --- ТРЕНИРОВОЧНЫЙ ЦЕНТР ---
 const warmupIdeas = [
@@ -903,6 +1015,7 @@ function setupTeamHub() {
 
 // --- ЗАПУСК ---
 window.addEventListener('load', () => {
+    fetchTournaments(); // Запускаем загрузку турниров
     setupTrainingHub();
     setupTools();
     initMap();
