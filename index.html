@@ -664,7 +664,7 @@ async function fetchTournaments() {
         const targetUrl = 'https://prod.api-fortnite.com/api/v1/events/global';
         
         // Одна строка для вашего прокси Cloudflare
-        const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`;
+        const proxyUrl = `https://proxy.cors.dev/?url=${encodeURIComponent(targetUrl)}`;
         
         const response = await fetch(proxyUrl, {
             method: 'GET',
